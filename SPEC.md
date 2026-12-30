@@ -39,7 +39,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 **Project.** [Proposed] ExpandRG, built alone at Cal Hacks: React dashboard, FastAPI/SQLite backend, VS Code extension, 600+ automated tests. PillPal (HackDavis, team) gets a short mention.
 
-**Travel and music.** Places Victor has been, and an embedded Spotify player for his playlist. Nothing plays until the visitor presses play.
+**Travel and music.** Four San Francisco places with Victor's own photos, and an embedded Spotify player for his playlist. Nothing plays until the visitor presses play.
 
 **Contact.** Two panels: a message box that opens the visitor's own email app, and a LinkedIn panel. LinkedIn's official badge was tried and its script does not load. GitHub is a smaller link.
 
@@ -102,7 +102,7 @@ None of these block the first build. Each gets a clearly marked placeholder, nev
 1. Advisor's answer on the 2x lab speedup and mentioning the paper
 2. Baskin Day role and numbers, and one hard problem he handled at an event
 3. A link or screenshots for ExpandRG
-4. Places for the travel chapter
+4. ~~Places for the travel chapter~~ (done)
 5. GitHub link. (Resume PDF, LinkedIn, public email and playlist received.)
 6. Photos, with permission from people who are clearly recognizable
 7. Mentorship: where, who, and what he did

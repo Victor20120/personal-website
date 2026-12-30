@@ -672,7 +672,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     for (let i = 0; i < stops.length - 1; i++) {
       const a = stops[i];
       const b = stops[i + 1];
-      const height = (b.x - a.x) * 0.62;
+      const height = Math.abs(b.x - a.x) * 0.62;
       for (let k = 0; k <= 40; k++) {
         const t = k / 40;
         raw.push(new Vector3(mix(a.x, b.x, t), mix(a.y, b.y, t) + 4 * t * (1 - t) * height, 0));
