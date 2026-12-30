@@ -2,19 +2,9 @@
   --fog: #f3efe6;
   --ink: #14181a;
   --pacific: #123c69;
+  --orange: #f26b2a;
   --display: 'Gloock', serif;
-  --name-scale: 1;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-}
-
-html[data-lettering='rozha'] {
-  --display: 'Rozha One', serif;
-  --name-scale: 1.02;
-}
-
-html[data-lettering='bodoni'] {
-  --display: 'Bodoni Moda Variable', serif;
-  --name-scale: 0.94;
 }
 
 *,
@@ -38,6 +28,23 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--pacific);
+  outline: 3px solid currentColor;
   outline-offset: 4px;
+}
+
+.placeholder {
+  display: inline-block;
+  border: 2px dashed currentColor;
+  padding: 0.3rem 0.6rem;
+  font-size: 1rem;
+}
+
+.motion {
+  border: 0;
+  background: none;
+  padding: 0.6rem 0;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }

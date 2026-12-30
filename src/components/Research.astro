@@ -1,0 +1,200 @@
+---
+// General description only. Lab output, results and speedup numbers stay off
+// the site until Victor's advisor approves them (SPEC.md, section 8).
+---
+
+<section class="research" id="research" aria-labelledby="research-title">
+  <div class="stage" id="stage">
+    <h2 id="research-title">That line is a sperm cell.</h2>
+
+    <div class="water" id="water"></div>
+
+    <div class="controls" id="controls" hidden>
+      <label>
+        <span>Beat speed <output id="beat-value">1.0×</output></span>
+        <input id="beat" type="range" min="0.2" max="2.5" step="0.1" value="1" />
+      </label>
+      <label>
+        <span>Wave size <output id="wave-value">1.0×</output></span>
+        <input id="wave" type="range" min="0" max="2" step="0.1" value="1" />
+      </label>
+      <p class="speed">
+        Swimming speed
+        <output id="speed" for="beat wave">1.0</output>
+      </p>
+      <div class="note">
+        <span>Illustration, not lab results.</span>
+        <button class="motion" type="button" hidden>Pause motion</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <p class="lead">
+      At Vortex Lab, I build simulations of how frog, toad and bird sperm swim.
+    </p>
+    <div class="body">
+      <p>
+        I write the simulation code and make it faster. I run it, turn the output into
+        pictures, and work out what it is telling us. I also help decide which questions
+        to ask next.
+      </p>
+      <p>I make the onboarding material for the students who join after me, too.</p>
+      <details>
+        <summary>Technical details</summary>
+        <p>
+          At this scale water feels as thick as syrup. A cell that stops beating stops
+          moving almost at once, so the fluid is described by the Stokes equations, where
+          drag matters and momentum doesn't.
+        </p>
+        <p>
+          Solving for that flow is the slow part. I parallelize it and run it on the GPU
+          with CUDA Fortran.
+        </p>
+        <p><span class="placeholder">Speedup numbers: need lab approval</span></p>
+        <p>
+          The swimmer above is much simpler than our simulations. It uses a textbook
+          estimate called resistive force theory and ignores the drag of the head. In that
+          model, doubling the beat doubles the speed. Small waves gain a lot from getting
+          bigger, then the gain levels off.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .research {
+    background: var(--pacific);
+    color: var(--fog);
+  }
+
+  .stage {
+    min-height: 100svh;
+    padding: 6rem var(--gutter) 2.5rem;
+    display: grid;
+    grid-template-rows: auto minmax(15rem, 1fr) auto;
+  }
+
+  h2 {
+    margin: 0;
+    max-width: 9em;
+    font: 400 clamp(3rem, 8.5vw, 8.5rem) / 0.95 var(--display);
+    text-wrap: balance;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  label span {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  output {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    accent-color: var(--orange);
+    cursor: pointer;
+  }
+
+  .speed {
+    margin: 0;
+    min-width: 8.5rem;
+  }
+
+  .speed output {
+    display: block;
+    font: 400 3.5rem/1 var(--display);
+  }
+
+  /* Gloock has no multiplication sign. */
+  .speed output::after {
+    content: '×';
+    font: 500 0.6em/1 'Familjen Grotesk Variable', sans-serif;
+  }
+
+  .note {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    font-size: 1rem;
+  }
+
+  .story {
+    padding: clamp(4rem, 10vw, 9rem) var(--gutter);
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 2rem clamp(2rem, 7vw, 7rem);
+  }
+
+  .lead {
+    margin: 0;
+    font: 400 clamp(1.9rem, 3.6vw, 3.5rem) / 1.12 var(--display);
+    text-wrap: balance;
+  }
+
+  .body {
+    max-width: 34rem;
+  }
+
+  .body p {
+    margin: 0 0 1.1em;
+    text-wrap: pretty;
+  }
+
+  summary {
+    padding: 0.6rem 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  details[open] summary {
+    margin-bottom: 0.6rem;
+  }
+
+  @media (max-width: 760px) {
+    .stage {
+      padding-top: 5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .controls {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .speed {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .speed output {
+      font-size: 2.75rem;
+    }
+
+    .story {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

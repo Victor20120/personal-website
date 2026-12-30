@@ -1,6 +1,6 @@
 # Victor Cruz: portfolio website spec
 
-Status: **approved by Victor on 2026-12-30**. Build step 1 (opening screen) is ready for his lettering choice.
+Status: **approved by Victor on 2026-12-30**. Step 1 (opening screen) is approved. Step 2 (research section) is built and ready for his review.
 Items marked **[Proposed]** are Claude's suggestions. Everything else came from the interview on 2026-12-30.
 
 ## 1. Purpose
@@ -60,7 +60,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 - Expressive, high-contrast serif for very large headings. **[Proposed]** A quiet sans serif for body text.
 - No gradients, glass effects, card grids or decorative badges.
 - **[Proposed]** starting colors, to be checked on screen and for contrast: fog `#F3EFE6`, Pacific `#123C69`, orange `#F26B2A`, kelp `#1F4D3A`, ink `#14181A`.
-- Final typeface is chosen by Victor from real on-screen samples.
+- Headings use **Gloock**, chosen by Victor on 2026-12-30. Body text uses Familjen Grotesk.
 
 ### Lessons from the references
 
@@ -76,7 +76,7 @@ Based on the opening screens, plus a short scroll on Daniel D and Shopify.
 
 - **Astro + TypeScript:** the page is mostly text, so it loads fast.
 - **Three.js:** draws the line in one shared canvas.
-- **GSAP:** connects the line's changes to scrolling.
+- **GSAP:** not needed so far. The line already redraws every frame, so it reads the scroll position directly. Add it only if a later chapter needs it.
 - **Git**, then **Vercel** for deployment.
 - **[Proposed] Leave out React.** There is only one canvas and one small control panel, so React would add weight without much benefit. It can be added later.
 
