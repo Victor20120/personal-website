@@ -39,7 +39,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 **Project.** [Proposed] ExpandRG, built alone at Cal Hacks: React dashboard, FastAPI/SQLite backend, VS Code extension, 600+ automated tests. PillPal (HackDavis, team) gets a short mention.
 
-**Travel and music.** Places Victor has been, and a link to a real playlist. The site makes no sound.
+**Travel and music.** Places Victor has been, and an embedded Spotify player for his playlist. Nothing plays until the visitor presses play.
 
 **Contact.** Two actions: email and LinkedIn. GitHub is a smaller link.
 

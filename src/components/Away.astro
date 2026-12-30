@@ -17,15 +17,20 @@ import { site } from '../content-data/site';
 
   <p class="lead music over-line">The rest of the time, I'm listening to music.</p>
   <div class="sound" id="sound"></div>
-  <p class="playlist over-line">
+  <div class="playlist over-line">
     {
-      site.playlistUrl ? (
-        <a href={site.playlistUrl}>Hear my playlist</a>
+      site.spotifyPlaylistId ? (
+        <iframe
+          title="Victor's playlist on Spotify"
+          src={`https://open.spotify.com/embed/playlist/${site.spotifyPlaylistId}`}
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        />
       ) : (
         <span class="placeholder">Playlist link needed</span>
       )
     }
-  </p>
+  </div>
 </section>
 
 <style>
@@ -78,10 +83,16 @@ import { site } from '../content-data/site';
   }
 
   .playlist {
-    margin: 0;
+    margin-top: 1.5rem;
   }
 
-  .playlist a {
-    text-underline-offset: 0.2em;
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+    height: 352px;
+    border: 0;
+    /* Matches the player's own corners, so no pale edges show. */
+    border-radius: 12px;
   }
 </style>
