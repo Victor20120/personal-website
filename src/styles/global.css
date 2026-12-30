@@ -1,0 +1,43 @@
+:root {
+  --fog: #f3efe6;
+  --ink: #14181a;
+  --pacific: #123c69;
+  --display: 'Gloock', serif;
+  --name-scale: 1;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
+
+html[data-lettering='rozha'] {
+  --display: 'Rozha One', serif;
+  --name-scale: 1.02;
+}
+
+html[data-lettering='bodoni'] {
+  --display: 'Bodoni Moda Variable', serif;
+  --name-scale: 0.94;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font: 500 1.125rem/1.45 'Familjen Grotesk Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pacific);
+  outline-offset: 4px;
+}

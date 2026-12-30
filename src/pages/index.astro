@@ -1,0 +1,208 @@
+---
+import '@fontsource/gloock';
+import '@fontsource/rozha-one';
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/familjen-grotesk';
+import '../styles/global.css';
+import { site } from '../content-data/site';
+
+// The lettering picker is a review tool. It never ships in a build.
+const reviewing = import.meta.env.DEV;
+const lettering = [
+  ['gloock', 'Gloock'],
+  ['rozha', 'Rozha One'],
+  ['bodoni', 'Bodoni Moda'],
+];
+---
+
+<!doctype html>
+<html lang="en" data-lettering="gloock">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta name="description" content={site.intro} />
+    <link rel="icon" href="data:," />
+    <title>Victor Cruz</title>
+  </head>
+  <body>
+    <div class="resume">
+      {
+        site.resumeUrl ? (
+          <a href={site.resumeUrl}>Resume</a>
+        ) : (
+          <span class="placeholder">Resume: PDF needed</span>
+        )
+      }
+    </div>
+
+    <main class="opening" id="opening">
+      <h1 id="name">
+        <span>{site.name[0]}</span>{' '}
+        <span>{site.name[1]}</span>
+      </h1>
+      <p class="intro">{site.intro}</p>
+      <button class="motion" id="motion" type="button" hidden>Pause motion</button>
+      <canvas id="line" aria-hidden="true"></canvas>
+    </main>
+
+    {
+      reviewing && (
+        <fieldset class="picker">
+          <legend>Lettering</legend>
+          {lettering.map(([value, label], i) => (
+            <label>
+              <input type="radio" name="lettering" value={value} checked={i === 0} />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+      )
+    }
+
+    <script>
+      import '../scripts/opening';
+    </script>
+  </body>
+</html>
+
+<style>
+  .resume {
+    position: fixed;
+    z-index: 3;
+    top: 1.5rem;
+    right: var(--gutter);
+  }
+
+  .resume a {
+    display: inline-block;
+    padding: 0.6rem 0;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 2px;
+  }
+
+  .placeholder {
+    border: 2px dashed currentColor;
+    padding: 0.3rem 0.6rem;
+    font-size: 1rem;
+  }
+
+  .opening {
+    position: relative;
+    overflow: hidden;
+    min-height: 100svh;
+    padding: 5.5rem var(--gutter) 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: 2rem;
+  }
+
+  h1 {
+    --size: calc(min(28vw, 39svh) * var(--name-scale));
+    grid-column: 1 / -1;
+    align-self: center;
+    justify-self: center;
+    margin: 0;
+    font: 400 var(--size) / 0.86 var(--display);
+    white-space: nowrap;
+  }
+
+  :global([data-lettering='bodoni']) h1 {
+    font-weight: 700;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  h1 span + span {
+    margin-left: 0.95em;
+  }
+
+  .intro {
+    margin: 0;
+    max-width: 25em;
+    font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .motion {
+    border: 0;
+    background: none;
+    padding: 0.6rem 0;
+    font-size: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .picker {
+    position: fixed;
+    z-index: 3;
+    top: 1.25rem;
+    left: var(--gutter);
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+  }
+
+  .picker legend {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .picker label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0;
+    cursor: pointer;
+  }
+
+  .picker input {
+    accent-color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .opening {
+      grid-template-columns: 1fr;
+      padding-top: 7rem;
+      gap: 1rem;
+    }
+
+    h1 {
+      --size: calc(min(31vw, 34svh) * var(--name-scale));
+    }
+
+    h1 span + span {
+      margin-left: 0.62em;
+    }
+
+    .motion {
+      justify-self: start;
+    }
+
+    .resume {
+      top: 1rem;
+    }
+
+    .picker {
+      top: 3.6rem;
+      gap: 0.75rem;
+    }
+  }
+</style>
