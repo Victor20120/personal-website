@@ -18,7 +18,7 @@ import {
 } from 'three';
 
 const RINGS = 260;
-const SIDES = 18;
+const SIDES = 40;
 const PATH_SAMPLES = 900;
 /** Tail beats per second, slowed down to be easy to see. */
 const BEATS = 1.1;
@@ -31,18 +31,20 @@ const CROWD_SEGMENTS = 18;
 // its top left. z above 0 passes in front of the letters, below 0 behind them.
 // It must never cross the openings of "c" and "C": bridging them makes the name
 // read as "Vietor" or "Gruz". So it goes over the first and under the second.
+// It only crosses in front of the big "V": the slug is nearly as white as the letters,
+// so in front of a smaller one it would hide it.
 const ROUTE: [number, number, number][] = [
   [-0.03, 0.4, -1],
   [0.12, 0.26, 1],
   [0.25, 0.05, -1],
   [0.4, 0.05, -1],
-  [0.53, 0.2, 1],
-  [0.65, 0.1, 1],
+  [0.53, 0.2, -1],
+  [0.65, 0.1, -1],
   [0.8, 0.22, -1],
   [1.02, 0.44, -1],
-  [0.9, 0.74, 1],
+  [0.9, 0.74, -1],
   [0.7, 0.66, -1],
-  [0.54, 0.96, 1],
+  [0.54, 0.96, -1],
   [0.36, 1.03, -1],
   [0.2, 0.84, -1],
   [0.05, 0.66, 1],
@@ -105,13 +107,14 @@ const fragmentShader = /* glsl */ `
     float dark = 1.0 - smoothstep(0.12 - edge, 0.12 + edge, light);
     float bright = smoothstep(0.93 - edge, 0.93 + edge, light);
 
-    vec3 slug = mix(vec3(0.976, 0.8, 0.18), vec3(0.82, 0.58, 0.06), dark);
-    slug = mix(slug, vec3(0.30, 0.19, 0.04), spots(vSkin.xy));
-    slug = mix(slug, vec3(1.0, 0.94, 0.66), bright);
+    vec3 slug = mix(vec3(0.87), vec3(0.58), dark);
+    slug = mix(slug, vec3(0.04), spots(vSkin.xy) * smoothstep(0.45, 0.6, n.z));
+    slug = mix(slug, vec3(1.0), bright);
     float rim = fwidth(n.z);
-    slug = mix(vec3(0.04), slug, smoothstep(0.24 - rim, 0.24 + rim, n.z));
-    // Eyes are dark dots on yellow tips, so they show on black and on white.
-    slug = mix(slug, vec3(0.04), vSkin.w * smoothstep(0.5 - rim, 0.5 + rim, n.z));
+    // A black outline separates it from the white letters and the white sections.
+    slug = mix(vec3(0.04), slug, smoothstep(0.36 - rim, 0.36 + rim, n.z));
+    // Eyes are dark dots on pale tips, so they show on black and on white.
+    slug = mix(slug, vec3(0.04), vSkin.w * smoothstep(0.75 - rim, 0.75 + rim, n.z));
 
     // The swimmer is white on black and black on white.
     float paper = whiteBehind();

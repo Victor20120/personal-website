@@ -1,8 +1,6 @@
 :root {
   --black: #0a0a0a;
   --white: #ffffff;
-  /* The slug's yellow is the only color. */
-  --slug: #f9cc2e;
   /* Only for the name. Everything else is set in Archivo. */
   --name: 'Gloock', serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);

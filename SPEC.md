@@ -17,7 +17,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 | # | Chapter | Color [Proposed] | What the line does |
 |---|---|---|---|
-| 1 | Opening | Black | A yellow banana slug (UC Santa Cruz's mascot) crawls around the name and bends toward the cursor |
+| 1 | Opening | Black | A black and white banana slug (UC Santa Cruz's mascot) crawls around the name and bends toward the cursor |
 | 2 | Research | Black | The slug turns into a white swimming sperm cell |
 | 3 | Events | White | Turns black and splits into 500 small swimmers, one per person |
 | 4 | Project | Black | Swims around the product screenshot like a picture frame |
@@ -56,10 +56,10 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 ## 5. Visual identity
 
-- Black and white, Victor's change. The slug's yellow is the only color.
+- Black and white, Victor's change. No other color, slug included.
 - Expressive, high-contrast serif for the name only. One sturdy sans serif for everything else.
 - No gradients, glass effects, card grids or decorative badges.
-- Colors: black `#0A0A0A`, white `#FFFFFF`, slug yellow `#F9CC2E`.
+- Colors: black `#0A0A0A`, white `#FFFFFF`.
 - The name uses **Gloock**, chosen by Victor on 2026-12-30. Everything below it uses **Archivo**, because he felt Gloock headings looked AI-made.
 
 ### Lessons from the references
