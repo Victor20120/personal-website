@@ -56,7 +56,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 ## 5. Visual identity
 
-- Black and white, Victor's change. No other color, slug included.
+- Black and white, Victor's change, slug included. The four travel photos are in full color, also Victor's choice.
 - Expressive, high-contrast serif for the name only. One sturdy sans serif for everything else.
 - No gradients, glass effects, card grids or decorative badges.
 - Colors: black `#0A0A0A`, white `#FFFFFF`.
