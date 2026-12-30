@@ -1,0 +1,194 @@
+---
+import { site } from '../content-data/site';
+
+// Every fact here comes from Victor's resume or interview.
+const projects = [
+  {
+    name: 'ExpandRG',
+    line: 'An AI assistant for research groups',
+    where: 'Cal Hacks. I designed and built it on my own.',
+    story:
+      'My lab kept losing what it knew. When students graduate, their knowledge leaves with them. I wanted a place that keeps it and shares it with whoever comes next.',
+    part: 'I gave each researcher a private AI agent, and the group a shared knowledge base that checks who is allowed to see what. You can also watch runs live.',
+    built: 'A React dashboard, a FastAPI and SQLite backend, and a VS Code extension, covered by more than 600 automated tests.',
+    url: site.expandRgUrl,
+  },
+  {
+    name: 'PillPal',
+    line: 'A web app for keeping track of medication',
+    where: 'HackDavis, with a team.',
+    story:
+      'We built an app that reminds people to take their medication and alerts their caregivers. You can point it at a pill bottle or just talk to it.',
+    part: 'I made the scanner that reads pill bottles for dosage and interactions, plus the voice chat and the storage behind it.',
+    built: 'React, TypeScript and FastAPI, with Claude Vision for the scanner, Deepgram for voice and Firebase for storage.',
+    url: null,
+  },
+  {
+    name: 'Mars terraforming',
+    line: 'Making a research simulation run faster',
+    where: 'UC Santa Cruz, June to September 2026.',
+    story:
+      'A research group had a simulation that people already knew how to use. The job was to make it much faster without making anyone learn it again.',
+    part: 'I redesigned the engine. It now runs 11 to 19 times faster on a GPU than on a CPU, and people start it the same way as before.',
+    built: 'PyTorch, with 18 unit tests, accuracy checks and written benchmarks.',
+    url: null,
+  },
+];
+---
+
+<section class="projects" id="projects" aria-labelledby="projects-title">
+  <h2 class="title over-line" id="projects-title">Projects</h2>
+  <div class="crawl" id="crawl"></div>
+  <div class="list over-line">
+    {
+      projects.map(({ name, line, where, story, part, built, url }) => (
+        <details name="project">
+          <summary>
+            <span class="name">{name}</span>
+            <span class="line">{line}</span>
+            <span class="view" aria-hidden="true" />
+          </summary>
+          <dl>
+            <dt>Where</dt>
+            <dd>{where}</dd>
+            <dt>The story</dt>
+            <dd class="big">{story}</dd>
+            <dt>What I did</dt>
+            <dd>{part}</dd>
+            <dt>Built with</dt>
+            <dd>{built}</dd>
+            {url && (
+              <>
+                <dt>See it</dt>
+                <dd>
+                  <a href={url}>Open {name}</a>
+                </dd>
+              </>
+            )}
+          </dl>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .projects {
+    background: var(--black);
+    color: var(--white);
+    padding: 6rem var(--gutter) clamp(5rem, 10vw, 9rem);
+  }
+
+  /* Solid backing, so the slug passes behind the words. */
+  .title,
+  .list {
+    background: var(--black);
+  }
+
+  .title {
+    width: fit-content;
+  }
+
+  .crawl {
+    height: clamp(6rem, 13vw, 11rem);
+  }
+
+  details {
+    border-top: 2px solid var(--white);
+  }
+
+  details:last-child {
+    border-bottom: 2px solid var(--white);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 6fr 5fr 6rem;
+    align-items: baseline;
+    gap: 0.25rem 2rem;
+    margin: 0;
+    padding: clamp(1.25rem, 2.4vw, 2rem) 0;
+    list-style: none;
+    text-decoration: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .name {
+    font-size: clamp(1.9rem, 4vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .view {
+    text-align: right;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .view::before {
+    content: 'View story';
+  }
+
+  details[open] .view::before {
+    content: 'Close';
+  }
+
+  summary:hover .view {
+    text-decoration-thickness: 3px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 6fr 5fr 6rem;
+    gap: 1.5rem 2rem;
+    margin: 0;
+    padding: 0.5rem 0 clamp(2.5rem, 5vw, 4rem);
+  }
+
+  dt {
+    font-weight: 650;
+  }
+
+  dd {
+    grid-column: 2 / -1;
+    margin: 0;
+    max-width: 36rem;
+    text-wrap: pretty;
+  }
+
+  .big {
+    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 760px) {
+    summary {
+      grid-template-columns: 1fr auto;
+    }
+
+    .line {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    dl {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+
+    dd {
+      grid-column: 1;
+      margin-bottom: 1.25rem;
+    }
+  }
+</style>

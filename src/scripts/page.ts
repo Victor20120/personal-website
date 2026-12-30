@@ -26,7 +26,7 @@ async function start() {
     whiteSections: [find('#events'), find('#away')],
     crowd: find('#crowd'),
     crowdTitle: find('#events .title'),
-    screen: find('#screen'),
+    crawl: find('#crawl'),
     places: [...document.querySelectorAll<HTMLElement>('.places .dot')],
     sound: find('#sound'),
     flourish: find('#flourish'),

@@ -290,7 +290,7 @@ export interface LivingLineElements {
   whiteSections: HTMLElement[];
   crowd: HTMLElement;
   crowdTitle: HTMLElement;
-  screen: HTMLElement;
+  crawl: HTMLElement;
   places: HTMLElement[];
   sound: HTMLElement;
   flourish: HTMLElement;
@@ -578,7 +578,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         anchor: area(opening).middle,
         reach: fontSize * 0.7,
         place: placeStrand,
-        radius: slugRadius,
+        radius: slugShape(slugSize(), strandLength()),
         slug: 1,
         length: strandLength(),
         size: slugSize(),
@@ -603,7 +603,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         length: swimmer.length,
         size: 0,
       },
-      screenPose(area(elements.screen), rope),
+      crawlPose(area(elements.crawl)),
       flightPose(elements.places.map(area), rope),
       soundPose(area(elements.sound), rope),
       flourishPose(area(elements.flourish), rope),
@@ -624,45 +624,27 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     return rope * Math.sqrt(1 - (1 - tip) * (1 - tip)) * (0.3 + 0.7 * Math.pow(1 - s, 0.7)) * end;
   };
 
-  /** Swims around the edge of the product screen like a picture frame. */
-  function screenPose(box: Area, rope: number): Pose {
-    const corner = Math.min(box.width, box.height) * 0.09;
-    const halfWidth = box.width / 2 - corner;
-    const halfHeight = box.height / 2 - corner;
-    const raw: Vector3[] = [];
-    for (const [cx, cy, start] of [
-      [1, 1, 0],
-      [-1, 1, 1],
-      [-1, -1, 2],
-      [1, -1, 3],
-    ]) {
-      for (let k = 0; k <= 12; k++) {
-        const angle = (start + k / 12) * (Math.PI / 2);
-        raw.push(
-          new Vector3(
-            box.x + cx * halfWidth + Math.cos(angle) * corner,
-            box.y + cy * halfHeight + Math.sin(angle) * corner,
-            0,
-          ),
-        );
-      }
-    }
-    raw.push(raw[0].clone());
-    const edge = evenPath(raw);
+  /** Inches along the top of the project list. */
+  function crawlPose(box: Area): Pose {
+    const length = Math.min(box.width * 0.62, 720);
+    const size = Math.min(length * 0.075, box.height * 0.34);
+    const radius = slugShape(size, length);
     return {
-      anchor: box.middle,
-      reach: box.width * 0.12,
+      // Low enough that it stays put while the first projects are being read.
+      anchor: box.top + box.height + window.innerHeight * 0.12,
+      reach: size * 3,
       place(s, out) {
-        const lap = time * 0.045 - s * 0.94;
-        along(edge, lap - Math.floor(lap), out);
-        const wobble = Math.sin(s * 60 - time * 4) * rope * 0.35 * smooth(Math.min(1, s * 4));
-        out.x += wobble * 0.7;
-        out.y += wobble * 0.7;
+        // A slow squeeze runs from tail to head, the way a slug pushes itself along.
+        const squeeze = Math.sin(s * 9 + time * 1.6);
+        const x = box.left + box.width * 0.86 - s * length + squeeze * size * 0.35;
+        const lift = Math.max(0, squeeze) * size * 0.22 * Math.sin(Math.PI * s);
+        const head = Math.pow(1 - Math.min(1, s / 0.16), 2) * size * 0.7;
+        out.set(x, -(box.top + box.height) + radius(Math.max(s, 0.06)) + lift + head, 0);
       },
-      radius: ropeRadius(rope, edge.length),
+      radius,
       slug: 1,
-      length: edge.length,
-      size: rope,
+      length,
+      size,
     };
   }
 
@@ -776,13 +758,12 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
   }
 
   /** A slug: blunt head, narrower neck, a hump over the shoulders, a pointed tail. */
-  function slugRadius(s: number) {
-    const size = slugSize();
-    const tip = Math.min(1, (s * strandLength()) / (size * 1.1));
+  const slugShape = (size: number, length: number) => (s: number) => {
+    const tip = Math.min(1, (s * length) / (size * 1.1));
     const hump = Math.exp(-Math.pow((s - 0.32) / 0.14, 2));
     const tail = Math.sqrt(1 - Math.pow(clamp01((s - 0.35) / 0.65), 1.7));
     return size * Math.sqrt(1 - (1 - tip) * (1 - tip)) * (0.76 + 0.3 * hump) * tail;
-  }
+  };
 
   /** Radius of the swimmer: an oval head, then a thin tail. */
   function swimmerRadius(s: number) {

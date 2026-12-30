@@ -20,7 +20,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 | 1 | Opening | Black | A black and white banana slug (UC Santa Cruz's mascot) crawls around the name and bends toward the cursor |
 | 2 | Research | Black | The slug turns into a white swimming sperm cell |
 | 3 | Events | White | Turns black and splits into 500 small swimmers, one per person |
-| 4 | Project | Black | Swims around the product screenshot like a picture frame |
+| 4 | Projects | Black | A short slug inches along the top of the list |
 | 5 | Travel and music | White | The slug becomes a flight path, then a sound wave |
 | 6 | Contact | Black | Settles into a signature-like flourish |
 
@@ -37,7 +37,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 **Events (CruzHacks, Baskin Day).** From the resume: Sponsorship Lead, then Logistics Director. Leads 4 organizers for a 36-hour event planned for 450-500 people; 6 food vendors on a budget of about $16,600; outreach to 300+ companies. Baskin Day details still needed.
 
-**Project.** [Proposed] ExpandRG, built alone at Cal Hacks: React dashboard, FastAPI/SQLite backend, VS Code extension, 600+ automated tests. PillPal (HackDavis, team) gets a short mention.
+**Projects.** A list: ExpandRG, PillPal, Mars terraforming. Each opens in place to tell its story: where, the story, what Victor did, what it was built with. Victor removed the big screenshot frame.
 
 **Travel and music.** Four San Francisco places with Victor's own photos, and an embedded Spotify player for his playlist. Nothing plays until the visitor presses play.
 
@@ -48,7 +48,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 ## 4. Structure and interaction
 
 - One long page. No separate case study pages.
-- **[Proposed]** Research and Project each have a "technical details" section that opens in place, so engineers get depth without slowing recruiters down.
+- **[Proposed]** Research has a "technical details" section and each project has a story that opens in place, so engineers get depth without slowing recruiters down.
 - A resume link stays visible in the corner at all times.
 - Scrolling tells the story at normal speed. The page never takes over scrolling.
 - The line reacts gently to a cursor or finger.
@@ -101,7 +101,7 @@ None of these block the first build. Each gets a clearly marked placeholder, nev
 
 1. Advisor's answer on the 2x lab speedup and mentioning the paper
 2. Baskin Day role and numbers, and one hard problem he handled at an event
-3. A link or screenshots for ExpandRG
+3. A link for ExpandRG (optional; it appears once added)
 4. ~~Places for the travel chapter~~ (done)
 5. GitHub link. (Resume PDF, LinkedIn, public email and playlist received.)
 6. Photos, with permission from people who are clearly recognizable

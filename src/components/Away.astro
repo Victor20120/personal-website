@@ -72,8 +72,10 @@ import { site } from '../content-data/site';
   }
 
   /* Solid backing, so the slug passes behind the words like it does the photos. */
+  .title,
   .name,
   .music {
+    width: fit-content;
     background: var(--white);
   }
 
@@ -96,7 +98,6 @@ import { site } from '../content-data/site';
   .music {
     margin-top: clamp(6rem, 14vw, 12rem);
     max-width: 16em;
-    width: fit-content;
   }
 
   .sound {
