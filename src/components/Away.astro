@@ -19,11 +19,12 @@ import { site } from '../content-data/site';
   <div class="sound" id="sound"></div>
   <div class="playlist over-line">
     {
-      site.spotifyPlaylistId ? (
+      site.spotifyEmbedUrl ? (
         <iframe
           title="Victor's playlist on Spotify"
-          src={`https://open.spotify.com/embed/playlist/${site.spotifyPlaylistId}`}
+          src={site.spotifyEmbedUrl}
           loading="lazy"
+          allowfullscreen
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         />
       ) : (
@@ -89,7 +90,6 @@ import { site } from '../content-data/site';
   iframe {
     display: block;
     width: 100%;
-    max-width: 44rem;
     height: 352px;
     border: 0;
     /* Matches the player's own corners, so no pale edges show. */

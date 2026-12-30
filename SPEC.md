@@ -41,7 +41,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 **Travel and music.** Places Victor has been, and an embedded Spotify player for his playlist. Nothing plays until the visitor presses play.
 
-**Contact.** Two actions: email and LinkedIn. GitHub is a smaller link.
+**Contact.** Two panels: a message box that opens the visitor's own email app, and a LinkedIn panel. LinkedIn's official badge was tried and its script does not load. GitHub is a smaller link.
 
 **[Proposed]** Technical mentorship appears as a short passage beside the onboarding work, because both are about helping people get unstuck.
 

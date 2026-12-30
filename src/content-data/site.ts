@@ -8,7 +8,8 @@ export const site = {
   email: 'victor.a.cruz10@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/victor4',
   githubUrl: null as string | null,
-  spotifyPlaylistId: '0C4cf5sgw5bgIz8G5DHuhf' as string | null,
+  spotifyEmbedUrl:
+    'https://open.spotify.com/embed/playlist/0C4cf5sgw5bgIz8G5DHuhf?utm_source=generator&theme=0&si=d5c67f8ee304445d' as string | null,
   expandRgUrl: null as string | null,
   places: [null, null, null, null] as (string | null)[],
 };

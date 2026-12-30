@@ -21,7 +21,7 @@ import { site } from '../content-data/site';
     <title>Victor Cruz</title>
   </head>
   <body>
-    <div class="resume" id="resume">
+    <div class="resume">
       {
         site.resumeUrl ? (
           <a href={site.resumeUrl}>Resume</a>
@@ -59,18 +59,16 @@ import { site } from '../content-data/site';
     position: fixed;
     z-index: 3;
     top: 1.5rem;
-    right: var(--gutter);
+    /* Its own background keeps it readable over every section. */
+    right: calc(var(--gutter) - 0.8rem);
+    background: var(--pacific);
   }
 
   .resume a {
     display: inline-block;
-    padding: 0.6rem 0;
+    padding: 0.6rem 0.8rem;
     text-underline-offset: 0.25em;
     text-decoration-thickness: 2px;
-  }
-
-  .resume.on-orange {
-    color: var(--ink);
   }
 
   main {
