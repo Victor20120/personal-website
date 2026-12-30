@@ -35,6 +35,7 @@ async function start() {
     world: find('#world'),
     opening: find('#opening'),
     name: find('#name'),
+    intro: find('.intro'),
     stage: find('#stage'),
     water: find('#water'),
     events: find('#events'),

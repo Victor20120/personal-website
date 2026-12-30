@@ -3,12 +3,12 @@
 export const site = {
   name: ['Victor', 'Cruz'],
   intro:
-    'I’m a computer science student at UC Santa Cruz. I make research code run faster, build tools for the people around me, and help run CruzHacks, our 36‑hour hackathon.',
+    'I’m an undergraduate researcher at UC Santa Cruz, studying computer science with a minor in statistics. I’m also a director at CruzHacks, where I lead the logistics and sponsorship teams. I love building specialized tools around what I do.',
   resumeUrl: '/Victor_Cruz_Resume.pdf' as string | null,
-  email: 'maytlad@gmail.com',
+  email: 'victor.a.cruz10@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/victor4',
   githubUrl: null as string | null,
-  playlistUrl: null as string | null,
+  playlistUrl: 'https://open.spotify.com/playlist/0C4cf5sgw5bgIz8G5DHuhf' as string | null,
   expandRgUrl: null as string | null,
   places: [null, null, null, null] as (string | null)[],
 };

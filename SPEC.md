@@ -26,7 +26,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 ## 3. Content
 
-**Opening.** Name, plus a plain line. Current: "I'm a computer science student at UC Santa Cruz. I make research code run faster, build tools for the people around me, and help run CruzHacks, our 36-hour hackathon."
+**Opening.** Name, plus a plain line. Current text, from Victor's notes, is in `src/content-data/site.ts`.
 
 **Research (Vortex Lab).** Simulations of how frog, bird and toad sperm swim. Victor's part:
 - Writes and optimizes simulation code, including parallelization
@@ -102,8 +102,8 @@ None of these block the first build. Each gets a clearly marked placeholder, nev
 1. Advisor's answer on the 2x lab speedup and mentioning the paper
 2. Baskin Day role and numbers, and one hard problem he handled at an event
 3. A link or screenshots for ExpandRG
-4. Places for the travel chapter, and the playlist link
-5. Which email to publish, and his GitHub link. (Resume PDF and LinkedIn received.)
+4. Places for the travel chapter
+5. GitHub link. (Resume PDF, LinkedIn, public email and playlist received.)
 6. Photos, with permission from people who are clearly recognizable
 7. Mentorship: where, who, and what he did
 

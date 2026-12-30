@@ -187,6 +187,7 @@ export interface LivingLineElements {
   world: HTMLElement;
   opening: HTMLElement;
   name: HTMLElement;
+  intro: HTMLElement;
   stage: HTMLElement;
   /** The empty band inside the stage where the swimmer goes. */
   water: HTMLElement;
@@ -326,6 +327,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
 
   let path: Vector3[] = [];
   let pathLength = 1;
+  let introTop = 0;
   let fontSize = 100;
   let ratio = 1;
   let canvasHeight = 1;
@@ -453,6 +455,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
       };
     };
     worldHeight = origin.height;
+    introTop = area(elements.intro).top;
 
     const waterArea = area(water);
     swimmer.length = waterArea.width * 0.88;
@@ -643,6 +646,11 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     const phase = ((s * strandLength()) / (fontSize * 0.85)) * Math.PI * 2 - time * 5;
     out.copy(pathPoint).addScaledVector(side, Math.sin(phase) * sway);
     out.z += Math.cos(phase) * sway * 0.4;
+
+    // Ease off before touching the intro below the name.
+    const room = out.y + introTop - fontSize * 0.09 - 8;
+    const softness = fontSize * 0.06;
+    if (room < softness) out.y += softness * Math.exp(room / softness - 1) - room;
   }
 
   function placeSwimmer(s: number, out: Vector3) {
