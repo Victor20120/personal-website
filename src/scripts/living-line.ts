@@ -31,8 +31,7 @@ const CROWD_SEGMENTS = 18;
 // its top left. z above 0 passes in front of the letters, below 0 behind them.
 // It must never cross the openings of "c" and "C": bridging them makes the name
 // read as "Vietor" or "Gruz". So it goes over the first and under the second.
-// It only crosses in front of the big "V": the slug is nearly as white as the letters,
-// so in front of a smaller one it would hide it.
+// It only crosses in front of the big "V". In front of a smaller letter it would hide it.
 const ROUTE: [number, number, number][] = [
   [-0.03, 0.4, -1],
   [0.12, 0.26, 1],
@@ -107,13 +106,13 @@ const fragmentShader = /* glsl */ `
     float dark = 1.0 - smoothstep(0.12 - edge, 0.12 + edge, light);
     float bright = smoothstep(0.93 - edge, 0.93 + edge, light);
 
-    vec3 slug = mix(vec3(0.87), vec3(0.58), dark);
-    slug = mix(slug, vec3(0.04), spots(vSkin.xy) * smoothstep(0.45, 0.6, n.z));
-    slug = mix(slug, vec3(1.0), bright);
+    vec3 slug = mix(vec3(0.976, 0.8, 0.18), vec3(0.82, 0.58, 0.06), dark);
+    slug = mix(slug, vec3(0.30, 0.19, 0.04), spots(vSkin.xy) * smoothstep(0.45, 0.6, n.z));
+    slug = mix(slug, vec3(1.0, 0.94, 0.66), bright);
     float rim = fwidth(n.z);
-    // A black outline separates it from the white letters and the white sections.
+    // A black outline keeps it crisp on the white sections.
     slug = mix(vec3(0.04), slug, smoothstep(0.36 - rim, 0.36 + rim, n.z));
-    // Eyes are dark dots on pale tips, so they show on black and on white.
+    // Eyes are dark dots on yellow tips, so they show on black and on white.
     slug = mix(slug, vec3(0.04), vSkin.w * smoothstep(0.75 - rim, 0.75 + rim, n.z));
 
     // The swimmer is white on black and black on white.

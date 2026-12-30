@@ -17,7 +17,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 | # | Chapter | Color [Proposed] | What the line does |
 |---|---|---|---|
-| 1 | Opening | Black | A black and white banana slug (UC Santa Cruz's mascot) crawls around the name and bends toward the cursor |
+| 1 | Opening | Black | A yellow banana slug (UC Santa Cruz's mascot) crawls around the name and bends toward the cursor |
 | 2 | Research | Black | The slug turns into a white swimming sperm cell |
 | 3 | Events | White | Turns black and splits into 500 small swimmers, one per person |
 | 4 | Projects | Black | A short slug inches along the top of the list |
@@ -56,7 +56,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 ## 5. Visual identity
 
-- Black and white, Victor's change, slug included. The four travel photos are in full color, also Victor's choice.
+- Black and white, Victor's change, with a yellow slug. The four travel photos are in full color, also Victor's choice.
 - Expressive, high-contrast serif for the name only. One sturdy sans serif for everything else.
 - No gradients, glass effects, card grids or decorative badges.
 - Colors: black `#0A0A0A`, white `#FFFFFF`.
