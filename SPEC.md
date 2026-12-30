@@ -26,7 +26,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 ## 3. Content
 
-**Opening.** Name, plus a plain line. Current text, from Victor's notes, is in `src/content-data/site.ts`.
+**Opening.** Name, plus a plain line, over Victor's own San Francisco photo in black and white (Embarcadero on wide screens, Pier 7 on tall ones). Current text, from Victor's notes, is in `src/content-data/site.ts`.
 
 **Research (Vortex Lab).** Simulations of how frog, bird and toad sperm swim. Victor's part:
 - Writes and optimizes simulation code, including parallelization
