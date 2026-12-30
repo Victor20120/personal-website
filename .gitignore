@@ -3,3 +3,6 @@ dist/
 .astro/
 .env*
 .claude/settings.local.json
+
+# Never published or saved in Git
+private/

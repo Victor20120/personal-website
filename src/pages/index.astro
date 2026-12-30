@@ -21,15 +21,13 @@ import { site } from '../content-data/site';
     <title>Victor Cruz</title>
   </head>
   <body>
-    <div class="resume">
-      {
-        site.resumeUrl ? (
+    {
+      site.resumeUrl && (
+        <div class="resume">
           <a href={site.resumeUrl}>Resume</a>
-        ) : (
-          <span class="placeholder">Resume: PDF needed</span>
-        )
-      }
-    </div>
+        </div>
+      )
+    }
 
     <main id="world">
       <section class="opening" id="opening" aria-labelledby="name">

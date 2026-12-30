@@ -98,7 +98,7 @@ Only a **general description** of the research is approved.
 ## Before going online
 
 - Security rules are in `vercel.json`. Anything new loaded from another site must be added there or browsers will block it.
-- The resume PDF shows Victor's phone number, an old email, and the 2x lab speedup that still needs the advisor's OK. Swap in a public version first.
+- The resume is hidden, Victor's choice: it shows a phone number, an old email, and the 2x lab speedup that still needs the advisor's OK. To bring it back, put a public version in `public/` and set `resumeUrl` in `src/content-data/site.ts`.
 - Keep any GitHub repository private: this file and the Git history hold those same details.
 
 ## 9. Needed from Victor

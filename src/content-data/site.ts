@@ -4,7 +4,8 @@ export const site = {
   name: ['Victor', 'Cruz'],
   intro:
     'I’m an undergraduate researcher at UC Santa Cruz, studying computer science with a minor in statistics. I’m also a director at CruzHacks, where I lead the logistics and sponsorship teams. I love building specialized tools around what I do.',
-  resumeUrl: '/Victor_Cruz_Resume.pdf' as string | null,
+  // Hidden until there is a version without the phone number and lab speedup.
+  resumeUrl: null as string | null,
   email: 'victor.a.cruz10@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/victor4',
   githubUrl: null as string | null,
