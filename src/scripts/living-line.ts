@@ -606,7 +606,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
       crawlPose(area(elements.crawl)),
       flightPose(elements.places.map(area), rope),
       soundPose(area(elements.sound), rope),
-      flourishPose(area(elements.flourish), rope),
+      flourishPose(area(elements.flourish), Math.min(rope, elements.flourish.clientHeight * 0.11)),
     ];
     const last = poses[poses.length - 1];
     last.anchor = Math.min(last.anchor, worldHeight - window.innerHeight / 2);

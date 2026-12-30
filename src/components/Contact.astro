@@ -8,24 +8,21 @@ import { site } from '../content-data/site';
 
   <div class="ways over-line">
     <form class="panel" id="message" data-email={site.email}>
-      <h3><label for="message-text">Send me an email</label></h3>
-      <textarea id="message-text" rows="5" required placeholder="Hi Victor,"></textarea>
-      <div class="row">
-        <button class="action" type="submit">Open in your email app</button>
+      <div class="head">
+        <h3><label for="message-text">Send me an email</label></h3>
         <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="row">
+        <textarea id="message-text" rows="2" required placeholder="Hi Victor,"></textarea>
+        <button class="action" type="submit">Open in email app</button>
       </div>
     </form>
 
     <div class="panel">
       <h3>Connect on LinkedIn</h3>
-      <p>
-        <strong>{site.name.join(' ')}</strong><br />
-        Undergraduate researcher at UC Santa Cruz<br />
-        Director at CruzHacks
-      </p>
       <div class="row">
-        <a class="action" href={site.linkedinUrl}>Open my profile</a>
-        <span>linkedin.com/in/victor4</span>
+        <p>Undergraduate researcher at UC Santa Cruz, director at CruzHacks</p>
+        <a class="action" href={site.linkedinUrl}>Open profile</a>
       </div>
     </div>
   </div>
@@ -56,45 +53,81 @@ import { site } from '../content-data/site';
   .contact {
     background: var(--black);
     color: var(--white);
-    min-height: 100svh;
-    padding: 6rem var(--gutter) 2rem;
+    padding: 3rem var(--gutter) 1rem;
     display: grid;
-    grid-template-rows: auto minmax(14rem, 1fr) auto auto;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .title {
+    /* Solid backing, so the slug passes behind the words. */
+    width: fit-content;
+    background: var(--black);
+    font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  }
+
+  .flourish {
+    height: 7rem;
+    /* Keeps the slug clear of the resume link. */
+    margin-right: 6rem;
   }
 
   .ways {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 7fr 5fr;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .panel {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    display: grid;
+    align-content: space-between;
+    gap: 0.75rem;
     min-width: 0;
-    padding: clamp(1.25rem, 2.4vw, 2rem);
+    padding: 1.1rem 1.25rem 1.25rem;
     background: var(--white);
     color: var(--black);
+    font-size: 1rem;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+
+  .head a {
+    text-underline-offset: 0.2em;
   }
 
   h3 {
     margin: 0;
-    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    font-size: 1.25rem;
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
 
-  .panel p {
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0.75rem 1rem;
+  }
+
+  .row p {
     margin: 0;
-    flex: 1;
+    line-height: 1.4;
+    text-wrap: pretty;
   }
 
   textarea {
-    flex: 1;
+    display: block;
     width: 100%;
-    padding: 0.75rem;
+    padding: 0.5rem 0.7rem;
     border: 2px solid var(--black);
     border-radius: 0;
     background: transparent;
@@ -107,25 +140,14 @@ import { site } from '../content-data/site';
     color: #5c6264;
   }
 
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-    overflow-wrap: anywhere;
-  }
-
-  .row a {
-    text-underline-offset: 0.2em;
-  }
-
   .action {
-    padding: 0.75rem 1.1rem;
+    padding: 0.55rem 0.9rem;
     border: 2px solid var(--black);
     background: var(--black);
     color: var(--white);
     font-weight: 650;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
   }
 
@@ -135,15 +157,35 @@ import { site } from '../content-data/site';
   }
 
   .end {
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 1.75rem;
   }
 
   @media (max-width: 760px) {
+    .contact {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .flourish {
+      height: 6rem;
+      margin-right: 0;
+    }
+
     .ways {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .action {
+      justify-self: start;
     }
   }
 </style>
