@@ -3,6 +3,6 @@
 export const site = {
   name: ['Victor', 'Cruz'],
   intro:
-    'Computer science student at UC Santa Cruz. I write fast simulation code and run events people remember.',
-  resumeUrl: null as string | null,
+    'I’m a computer science student at UC Santa Cruz. I make research code run faster, build tools for the people around me, and help run CruzHacks, our 36‑hour hackathon.',
+  resumeUrl: '/Victor_Cruz_Resume.pdf' as string | null,
 };

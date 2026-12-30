@@ -23,7 +23,7 @@ function updateSwimmer() {
   const waveSize = wave.valueAsNumber;
   find('#beat-value').textContent = times(beatRate);
   find('#wave-value').textContent = times(waveSize);
-  find('#speed').textContent = relativeSpeed(beatRate, waveSize).toFixed(1);
+  find('#speed').textContent = times(relativeSpeed(beatRate, waveSize));
   line?.setSwimmer(beatRate, waveSize);
 }
 
@@ -48,12 +48,6 @@ for (const button of motionButtons) button.addEventListener('click', () => setMo
 stillPreferred.addEventListener('change', () => setMoving(!stillPreferred.matches));
 beat.addEventListener('input', updateSwimmer);
 wave.addEventListener('input', updateSwimmer);
-
-// The resume link stays readable over whichever color is behind it.
-new IntersectionObserver(
-  ([entry]) => find('#resume').classList.toggle('on-dark', entry.isIntersecting),
-  { rootMargin: '-5% 0px -94% 0px' },
-).observe(find('#research'));
 
 // All text is ordinary page text, so without WebGL the page still works.
 start().catch((error) => console.warn('The living line could not start.', error));

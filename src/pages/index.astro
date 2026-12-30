@@ -1,6 +1,6 @@
 ---
 import '@fontsource/gloock';
-import '@fontsource-variable/familjen-grotesk';
+import '@fontsource-variable/archivo';
 import '../styles/global.css';
 import Research from '../components/Research.astro';
 import { site } from '../content-data/site';
@@ -11,13 +11,13 @@ import { site } from '../content-data/site';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3efe6" />
+    <meta name="theme-color" content="#123c69" />
     <meta name="description" content={site.intro} />
     <link rel="icon" href="data:," />
     <title>Victor Cruz</title>
   </head>
   <body>
-    <div class="resume" id="resume">
+    <div class="resume">
       {
         site.resumeUrl ? (
           <a href={site.resumeUrl}>Resume</a>
@@ -54,10 +54,6 @@ import { site } from '../content-data/site';
     right: var(--gutter);
   }
 
-  .resume.on-dark {
-    color: var(--fog);
-  }
-
   .resume a {
     display: inline-block;
     padding: 0.6rem 0;
@@ -85,7 +81,7 @@ import { site } from '../content-data/site';
     align-self: center;
     justify-self: center;
     margin: 0;
-    font: 400 min(28vw, 39svh) / 0.86 var(--display);
+    font: 400 min(28vw, 39svh) / 0.86 var(--name);
     white-space: nowrap;
   }
 
@@ -99,9 +95,9 @@ import { site } from '../content-data/site';
 
   .intro {
     margin: 0;
-    max-width: 25em;
+    max-width: 29em;
     font-size: clamp(1.125rem, 1.5vw, 1.4rem);
-    line-height: 1.35;
+    line-height: 1.4;
     text-wrap: pretty;
   }
 

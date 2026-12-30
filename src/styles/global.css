@@ -3,7 +3,8 @@
   --ink: #14181a;
   --pacific: #123c69;
   --orange: #f26b2a;
-  --display: 'Gloock', serif;
+  /* Only for the name. Everything else is set in Archivo. */
+  --name: 'Gloock', serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);
 }
 
@@ -15,9 +16,9 @@
 
 body {
   margin: 0;
-  background: var(--fog);
-  color: var(--ink);
-  font: 500 1.125rem/1.45 'Familjen Grotesk Variable', system-ui, sans-serif;
+  background: var(--pacific);
+  color: var(--fog);
+  font: 450 1.125rem/1.5 'Archivo Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

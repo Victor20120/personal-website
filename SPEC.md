@@ -9,7 +9,7 @@ Items marked **[Proposed]** are Claude's suggestions. Everything else came from 
 - **Goal now:** get a software engineering role. **Later:** product management.
 - **Readers:** recruiters, engineers, product leaders.
 - **Voice:** warm and social. Plain, direct sentences.
-- **Honesty rule:** there is no strong product story yet, so the site leads with engineering and presents product as a direction. It does not claim PM experience.
+- **Product story:** ExpandRG (from the resume). Victor saw that his lab loses knowledge when students graduate, and built a tool for it. The site still leads with engineering and does not claim PM job experience.
 
 ## 2. The idea: one living line
 
@@ -17,7 +17,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 | # | Chapter | Color [Proposed] | What the line does |
 |---|---|---|---|
-| 1 | Opening | Fog white | Swims around the name and bends toward the cursor |
+| 1 | Opening | Pacific blue (Victor's change) | Swims around the name and bends toward the cursor |
 | 2 | Research | Pacific blue | Revealed as a swimming sperm cell; playable |
 | 3 | Events | Sunset orange | Splits into many strands that gather like a crowd |
 | 4 | Project | Kelp green | Draws a simple outline of the project |
@@ -26,7 +26,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 ## 3. Content
 
-**Opening.** Name, plus a plain line. Draft: "Computer science student at UC Santa Cruz. I write fast simulation code and run events people remember."
+**Opening.** Name, plus a plain line. Current: "I'm a computer science student at UC Santa Cruz. I make research code run faster, build tools for the people around me, and help run CruzHacks, our 36-hour hackathon."
 
 **Research (Vortex Lab).** Simulations of how frog, bird and toad sperm swim. Victor's part:
 - Writes and optimizes simulation code, including parallelization
@@ -35,9 +35,9 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 - Helps shape the research questions and write the paper
 - Creates onboarding material for future students
 
-**Events (CruzHacks, Baskin Day).** Led a team, ran logistics, handled sponsors and outreach. Real photos and numbers.
+**Events (CruzHacks, Baskin Day).** From the resume: Sponsorship Lead, then Logistics Director. Leads 4 organizers for a 36-hour event planned for 450-500 people; 6 food vendors on a budget of about $16,600; outreach to 300+ companies. Baskin Day details still needed.
 
-**Project.** One class or hackathon build: the problem, one key choice, the result, a link.
+**Project.** [Proposed] ExpandRG, built alone at Cal Hacks: React dashboard, FastAPI/SQLite backend, VS Code extension, 600+ automated tests. PillPal (HackDavis, team) gets a short mention.
 
 **Travel and music.** Places Victor has been, and a link to a real playlist. The site makes no sound.
 
@@ -57,10 +57,10 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 ## 5. Visual identity
 
 - Bold, flat, solid color per chapter, based on the Santa Cruz coast.
-- Expressive, high-contrast serif for very large headings. **[Proposed]** A quiet sans serif for body text.
+- Expressive, high-contrast serif for the name only. One sturdy sans serif for everything else.
 - No gradients, glass effects, card grids or decorative badges.
 - **[Proposed]** starting colors, to be checked on screen and for contrast: fog `#F3EFE6`, Pacific `#123C69`, orange `#F26B2A`, kelp `#1F4D3A`, ink `#14181A`.
-- Headings use **Gloock**, chosen by Victor on 2026-12-30. Body text uses Familjen Grotesk.
+- The name uses **Gloock**, chosen by Victor on 2026-12-30. Everything below it uses **Archivo**, because he felt Gloock headings looked AI-made.
 
 ### Lessons from the references
 
@@ -99,11 +99,11 @@ Only a **general description** of the research is approved.
 
 None of these block the first build. Each gets a clearly marked placeholder, never invented content.
 
-1. Advisor's answer on the speedup numbers and mentioning the paper
-2. Event titles, team sizes, attendance, and one hard problem he handled
-3. The project's name, what it does, his part, and a link
+1. Advisor's answer on the 2x lab speedup and mentioning the paper
+2. Baskin Day role and numbers, and one hard problem he handled at an event
+3. A link or screenshots for ExpandRG
 4. Places for the travel chapter, and the playlist link
-5. Resume PDF, public email address, LinkedIn and GitHub links
+5. Which email to publish, and his GitHub link. (Resume PDF and LinkedIn received.)
 6. Photos, with permission from people who are clearly recognizable
 7. Mentorship: where, who, and what he did
 

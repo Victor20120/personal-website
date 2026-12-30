@@ -20,7 +20,7 @@
       </label>
       <p class="speed">
         Swimming speed
-        <output id="speed" for="beat wave">1.0</output>
+        <output id="speed" for="beat wave">1.0×</output>
       </p>
       <div class="note">
         <span>Illustration, not lab results.</span>
@@ -39,7 +39,11 @@
         pictures, and work out what it is telling us. I also help decide which questions
         to ask next.
       </p>
-      <p>I make the onboarding material for the students who join after me, too.</p>
+      <p>
+        I teach, too. I've brought six student researchers into the lab, written the setup
+        guide they start from, and co-designed a reading group on the papers behind the
+        work.
+      </p>
       <details>
         <summary>Technical details</summary>
         <p>
@@ -79,7 +83,10 @@
   h2 {
     margin: 0;
     max-width: 9em;
-    font: 400 clamp(3rem, 8.5vw, 8.5rem) / 0.95 var(--display);
+    font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+    font-weight: 750;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
@@ -119,13 +126,10 @@
 
   .speed output {
     display: block;
-    font: 400 3.5rem/1 var(--display);
-  }
-
-  /* Gloock has no multiplication sign. */
-  .speed output::after {
-    content: '×';
-    font: 500 0.6em/1 'Familjen Grotesk Variable', sans-serif;
+    font-size: 3.25rem;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .note {
@@ -147,7 +151,10 @@
 
   .lead {
     margin: 0;
-    font: 400 clamp(1.9rem, 3.6vw, 3.5rem) / 1.12 var(--display);
+    font-size: clamp(1.75rem, 3.2vw, 3.1rem);
+    font-weight: 650;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
