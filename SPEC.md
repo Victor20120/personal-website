@@ -17,12 +17,12 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 | # | Chapter | Color [Proposed] | What the line does |
 |---|---|---|---|
-| 1 | Opening | Pacific blue (Victor's change) | Swims around the name and bends toward the cursor |
-| 2 | Research | Pacific blue | Revealed as a swimming sperm cell; playable |
-| 3 | Events | Sunset orange | Turns blue and splits into 500 small swimmers, one per person |
-| 4 | Project | Kelp green | Swims around the product screenshot like a picture frame |
-| 5 | Travel and music | Pacific blue | Becomes a flight path, then a sound wave |
-| 6 | Contact | Pacific blue | Settles into a signature-like flourish |
+| 1 | Opening | Black | A yellow banana slug (UC Santa Cruz's mascot) crawls around the name and bends toward the cursor |
+| 2 | Research | Black | The slug turns into a white swimming sperm cell |
+| 3 | Events | White | Turns black and splits into 500 small swimmers, one per person |
+| 4 | Project | Black | Swims around the product screenshot like a picture frame |
+| 5 | Travel and music | White | The slug becomes a flight path, then a sound wave |
+| 6 | Contact | Black | Settles into a signature-like flourish |
 
 ## 3. Content
 
@@ -52,14 +52,14 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 - A resume link stays visible in the corner at all times.
 - Scrolling tells the story at normal speed. The page never takes over scrolling.
 - The line reacts gently to a cursor or finger.
-- **One playable moment**, in Research: visitors change beat speed and wave size and watch the swimmer respond. **[Proposed]** It uses a simplified textbook-style model and carries a visible label: "Illustration, not lab results."
+- No playable sliders: Victor removed the "That line is a sperm cell" page. The swimmer keeps its visible label: "Illustration, not lab results."
 
 ## 5. Visual identity
 
-- Bold, flat, solid color per chapter, based on the Santa Cruz coast.
+- Black and white, Victor's change. The slug's yellow is the only color.
 - Expressive, high-contrast serif for the name only. One sturdy sans serif for everything else.
 - No gradients, glass effects, card grids or decorative badges.
-- **[Proposed]** starting colors, to be checked on screen and for contrast: fog `#F3EFE6`, Pacific `#123C69`, orange `#F26B2A`, kelp `#1F4D3A`, ink `#14181A`.
+- Colors: black `#0A0A0A`, white `#FFFFFF`, slug yellow `#F9CC2E`.
 - The name uses **Gloock**, chosen by Victor on 2026-12-30. Everything below it uses **Archivo**, because he felt Gloock headings looked AI-made.
 
 ### Lessons from the references
@@ -84,7 +84,7 @@ Based on the opening screens, plus a short scroll on Daniel D and Shopify.
 
 - Older phones, and visitors who turn off motion, get a still drawing of the line in every chapter.
 - All text is real page text and works without the 3D line.
-- Everything works by keyboard, including the playable controls.
+- Everything works by keyboard.
 - **[Proposed]** targets: Lighthouse 90+ on mobile for performance and accessibility; text contrast at WCAG AA; main content visible within 2.5 seconds; smooth motion on a mid-range phone.
 
 ## 8. Lab permission

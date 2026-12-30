@@ -9,7 +9,6 @@ import {
   LinearFilter,
   Mesh,
   OrthographicCamera,
-  Points,
   Scene,
   ShaderMaterial,
   Vector2,
@@ -17,14 +16,13 @@ import {
   Vector4,
   WebGLRenderer,
 } from 'three';
-import { BASE_STEEPNESS, speedFraction } from './swimming';
 
 const RINGS = 260;
 const SIDES = 18;
 const PATH_SAMPLES = 900;
-const FLECKS = 70;
-/** Tail beats per second at the "1.0×" setting, slowed down to be easy to see. */
-const BASE_BEAT = 1.1;
+/** Tail beats per second, slowed down to be easy to see. */
+const BEATS = 1.1;
+const TENTACLE_RINGS = 9;
 const WAVES_ON_TAIL = 1.7;
 const CROWD = 500;
 const CROWD_SEGMENTS = 18;
@@ -51,62 +49,83 @@ const ROUTE: [number, number, number][] = [
 ];
 
 const vertexShader = /* glsl */ `
+  // Distance from the head, turn around the body, how slug-like, and eye or not.
+  attribute vec4 skin;
   varying vec3 vNormal;
   varying float vDepth;
+  varying vec4 vSkin;
   void main() {
     vNormal = normal;
     vDepth = position.z;
+    vSkin = skin;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
-// Flat poster tones instead of smooth shading. Where the line runs behind the
+const onWhite = /* glsl */ `
+  uniform float canvasBottom;
+  uniform vec4 whiteBands;
+  float whiteBehind() {
+    float y = canvasBottom - gl_FragCoord.y;
+    return max(step(whiteBands.x, y) * step(y, whiteBands.y), step(whiteBands.z, y) * step(y, whiteBands.w));
+  }
+`;
+
+// Flat poster tones instead of smooth shading. Where the slug runs behind the
 // name, the letter mask cuts it away so the real page text shows through.
 const fragmentShader = /* glsl */ `
   uniform sampler2D letters;
   uniform vec2 maskSize;
-  uniform float canvasBottom;
-  uniform vec2 orangeBand;
   varying vec3 vNormal;
   varying float vDepth;
+  varying vec4 vSkin;
+  ${onWhite}
+  vec3 random(vec2 cell) {
+    return fract(sin(vec3(dot(cell, vec2(127.1, 311.7)), dot(cell, vec2(269.5, 183.3)), dot(cell, vec2(419.2, 371.9)))) * 43758.5453);
+  }
+  float spots(vec2 p) {
+    float covered = 0.0;
+    vec2 home = floor(p);
+    float soft = length(fwidth(p)) * 0.6;
+    for (int x = -1; x <= 1; x++) {
+      for (int y = -1; y <= 1; y++) {
+        vec2 cell = home + vec2(float(x), float(y));
+        vec3 r = random(vec2(cell.x, mod(cell.y, 5.0)));
+        float size = r.z > 0.5 ? 0.12 + 0.3 * (r.z - 0.5) * 2.0 : 0.0;
+        float d = length((p - cell - 0.25 - 0.5 * r.xy) * vec2(1.0, 1.15));
+        covered = max(covered, size > 0.0 ? 1.0 - smoothstep(size - soft, size + soft, d) : 0.0);
+      }
+    }
+    return covered;
+  }
   void main() {
     vec3 n = normalize(vNormal);
     float light = dot(n, normalize(vec3(-0.45, 0.65, 0.62)));
     float edge = fwidth(light);
-    float fromTop = canvasBottom - gl_FragCoord.y;
-    // Orange everywhere, except on the orange section, where it turns blue.
-    float onOrange = step(orangeBand.x, fromTop) * step(fromTop, orangeBand.y);
-    vec3 shade = mix(vec3(0.722, 0.231, 0.071), vec3(0.035, 0.125, 0.239), onOrange);
-    vec3 base = mix(vec3(0.949, 0.420, 0.165), vec3(0.071, 0.235, 0.412), onOrange);
-    vec3 shine = mix(vec3(1.0, 0.741, 0.502), vec3(0.45, 0.62, 0.79), onOrange);
-    vec3 color = mix(shade, base, smoothstep(0.12 - edge, 0.12 + edge, light));
-    color = mix(color, shine, smoothstep(0.93 - edge, 0.93 + edge, light));
+    float dark = 1.0 - smoothstep(0.12 - edge, 0.12 + edge, light);
+    float bright = smoothstep(0.93 - edge, 0.93 + edge, light);
+
+    vec3 slug = mix(vec3(0.976, 0.8, 0.18), vec3(0.82, 0.58, 0.06), dark);
+    slug = mix(slug, vec3(0.30, 0.19, 0.04), spots(vSkin.xy));
+    slug = mix(slug, vec3(1.0, 0.94, 0.66), bright);
+    float rim = fwidth(n.z);
+    slug = mix(vec3(0.04), slug, smoothstep(0.24 - rim, 0.24 + rim, n.z));
+    // Eyes are dark dots on yellow tips, so they show on black and on white.
+    slug = mix(slug, vec3(0.04), vSkin.w * smoothstep(0.5 - rim, 0.5 + rim, n.z));
+
+    // The swimmer is white on black and black on white.
+    float paper = whiteBehind();
+    vec3 swimmer = mix(vec3(1.0), vec3(0.6), dark);
+    swimmer = mix(swimmer, mix(vec3(0.04), vec3(0.3), bright), paper);
+    vec3 color = mix(swimmer, slug, vSkin.z);
+
     // The mask only covers the opening, measured in page pixels from the top.
+    float fromTop = canvasBottom - gl_FragCoord.y;
     vec2 at = vec2(gl_FragCoord.x, maskSize.y - fromTop) / maskSize;
     float letter = texture2D(letters, at).a * step(0.0, at.y);
     float alpha = 1.0 - letter * step(vDepth, 0.0);
     if (alpha < 0.01) discard;
     gl_FragColor = vec4(color * alpha, alpha);
-  }
-`;
-
-const fleckVertexShader = /* glsl */ `
-  attribute vec3 fleck;
-  uniform vec4 area;
-  uniform float drift;
-  uniform float ratio;
-  void main() {
-    float width = area.z + 40.0;
-    float x = area.x - 20.0 + mod(fleck.x * width - drift * (0.6 + 0.4 * fleck.z), width);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(x, area.y - fleck.y * area.w, 0.0, 1.0);
-    gl_PointSize = (2.0 + 4.0 * fleck.z) * ratio;
-  }
-`;
-
-const fleckFragmentShader = /* glsl */ `
-  void main() {
-    if (length(gl_PointCoord - 0.5) > 0.5) discard;
-    gl_FragColor = vec4(0.36, 0.53, 0.70, 1.0);
   }
 `;
 
@@ -128,14 +147,83 @@ const crowdVertexShader = /* glsl */ `
 `;
 
 const crowdFragmentShader = /* glsl */ `
-  uniform float canvasBottom;
-  uniform vec2 orangeBand;
+  ${onWhite}
   void main() {
-    float fromTop = canvasBottom - gl_FragCoord.y;
-    float onOrange = step(orangeBand.x, fromTop) * step(fromTop, orangeBand.y);
-    gl_FragColor = vec4(mix(vec3(0.949, 0.420, 0.165), vec3(0.071, 0.235, 0.412), onOrange), 1.0);
+    gl_FragColor = vec4(vec3(mix(1.0, 0.04, whiteBehind())), 1.0);
   }
 `;
+
+/** A soft tube whose rings are moved every frame. */
+function createTube(rings: number, material: ShaderMaterial) {
+  const positions = new Float32Array(rings * SIDES * 3);
+  const normals = new Float32Array(rings * SIDES * 3);
+  const skins = new Float32Array(rings * SIDES * 4);
+  const indices: number[] = [];
+  for (let i = 0; i < rings - 1; i++) {
+    for (let j = 0; j < SIDES; j++) {
+      const a = i * SIDES + j;
+      const b = i * SIDES + ((j + 1) % SIDES);
+      indices.push(a, b, a + SIDES, b, b + SIDES, a + SIDES);
+    }
+  }
+  const geometry = new BufferGeometry();
+  const attributes = [
+    new BufferAttribute(positions, 3),
+    new BufferAttribute(normals, 3),
+    new BufferAttribute(skins, 4),
+  ];
+  geometry.setAttribute('position', attributes[0]);
+  geometry.setAttribute('normal', attributes[1]);
+  geometry.setAttribute('skin', attributes[2]);
+  geometry.setIndex(indices);
+  const mesh = new Mesh(geometry, material);
+  mesh.frustumCulled = false;
+
+  const tangent = new Vector3();
+  const side = new Vector3();
+  const up = new Vector3();
+  const towardViewer = new Vector3(0, 0, 1);
+
+  /** `skin` gives distance along the body, how slug-like, and eye or not, per ring. */
+  function shape(centers: Vector3[], radii: ArrayLike<number>, skin: (i: number) => [number, number, number]) {
+    for (let i = 0; i < rings; i++) {
+      const before = Math.max(0, i - 1);
+      const after = Math.min(rings - 1, i + 1);
+      tangent.subVectors(centers[before], centers[after]);
+      const step = tangent.length() || 1;
+      tangent.divideScalar(step);
+      side.crossVectors(tangent, towardViewer).normalize();
+      up.crossVectors(side, tangent);
+      // Tilt the normals where the shape swells, so it looks round.
+      const slope = Math.max(-3, Math.min(3, (radii[after] - radii[before]) / step));
+      const scale = 1 / Math.hypot(1, slope);
+      const [distance, slug, eye] = skin(i);
+      const c = centers[i];
+      for (let j = 0; j < SIDES; j++) {
+        const angle = (j / SIDES) * Math.PI * 2;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const v = i * SIDES + j;
+        const nx = side.x * cos + up.x * sin;
+        const ny = side.y * cos + up.y * sin;
+        const nz = side.z * cos + up.z * sin;
+        normals[v * 3] = (nx + tangent.x * slope) * scale;
+        normals[v * 3 + 1] = (ny + tangent.y * slope) * scale;
+        normals[v * 3 + 2] = (nz + tangent.z * slope) * scale;
+        positions[v * 3] = c.x + nx * radii[i];
+        positions[v * 3 + 1] = c.y + ny * radii[i];
+        positions[v * 3 + 2] = c.z + nz * radii[i];
+        skins[v * 4] = distance;
+        skins[v * 4 + 1] = (1 - cos) * 1.6;
+        skins[v * 4 + 2] = slug;
+        skins[v * 4 + 3] = eye;
+      }
+    }
+    for (const attribute of attributes) attribute.needsUpdate = true;
+  }
+
+  return { mesh, shape };
+}
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -175,8 +263,13 @@ function along(path: EvenPath, t: number, out: Vector3) {
 interface Pose {
   /** Where this shape is centered on the page, in pixels from the top. */
   anchor: number;
-  /** How far from the pointer the line reacts. */
+  /** How far from the pointer it reacts. */
   reach: number;
+  /** 1 for a slug, 0 for a sperm cell. */
+  slug: number;
+  /** Body length and thickness in pixels. */
+  length: number;
+  size: number;
   place(s: number, out: Vector3): void;
   radius(s: number): number;
 }
@@ -188,12 +281,12 @@ export interface LivingLineElements {
   opening: HTMLElement;
   name: HTMLElement;
   intro: HTMLElement;
-  stage: HTMLElement;
-  /** The empty band inside the stage where the swimmer goes. */
+  /** The empty band where the swimmer goes. */
   water: HTMLElement;
-  /** The orange section, where the line changes color. */
-  events: HTMLElement;
+  /** The two white sections, where the swimmers turn black. */
+  whiteSections: HTMLElement[];
   crowd: HTMLElement;
+  crowdTitle: HTMLElement;
   screen: HTMLElement;
   places: HTMLElement[];
   sound: HTMLElement;
@@ -203,13 +296,12 @@ export interface LivingLineElements {
 export interface LivingLine {
   readonly moving: boolean;
   setMoving(moving: boolean): void;
-  setSwimmer(beatRate: number, waveSize: number): void;
 }
 
 export function createLivingLine(elements: LivingLineElements): LivingLine {
-  const { canvas, world, opening, name, stage, water } = elements;
+  const { canvas, world, opening, name, water } = elements;
   const canvasBottom = { value: 0 };
-  const orangeBand = { value: new Vector2(-1, -1) };
+  const whiteBands = { value: new Vector4(-1, -1, -1, -1) };
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setClearColor(0, 0);
 
@@ -227,56 +319,24 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
       letters: { value: mask },
       maskSize: { value: new Vector2(1, 1) },
       canvasBottom,
-      orangeBand,
+      whiteBands,
     },
   });
 
-  const geometry = new BufferGeometry();
-  const positions = new Float32Array(RINGS * SIDES * 3);
-  const normals = new Float32Array(RINGS * SIDES * 3);
-  const indices: number[] = [];
-  for (let i = 0; i < RINGS - 1; i++) {
-    for (let j = 0; j < SIDES; j++) {
-      const a = i * SIDES + j;
-      const b = i * SIDES + ((j + 1) % SIDES);
-      indices.push(a, b, a + SIDES, b, b + SIDES, a + SIDES);
-    }
-  }
-  const positionAttribute = new BufferAttribute(positions, 3);
-  const normalAttribute = new BufferAttribute(normals, 3);
-  geometry.setAttribute('position', positionAttribute);
-  geometry.setAttribute('normal', normalAttribute);
-  geometry.setIndex(indices);
-  const mesh = new Mesh(geometry, material);
-  mesh.frustumCulled = false;
-  scene.add(mesh);
-
-  // Specks in the water. They drift past at the swimmer's speed, so you can see it.
-  const flecks = new Float32Array(FLECKS * 3);
-  for (let i = 0; i < FLECKS; i++) {
-    // Evenly scattered and the same on every visit.
-    flecks[i * 3] = (i * 0.7549) % 1;
-    flecks[i * 3 + 1] = (i * 0.5698) % 1;
-    flecks[i * 3 + 2] = (i * 0.3819) % 1;
-  }
-  const fleckGeometry = new BufferGeometry();
-  fleckGeometry.setAttribute('position', new BufferAttribute(new Float32Array(FLECKS * 3), 3));
-  fleckGeometry.setAttribute('fleck', new BufferAttribute(flecks, 3));
-  const fleckMaterial = new ShaderMaterial({
-    vertexShader: fleckVertexShader,
-    fragmentShader: fleckFragmentShader,
-    depthTest: false,
-    depthWrite: false,
-    uniforms: {
-      area: { value: new Vector4() },
-      drift: { value: 0 },
-      ratio: { value: 1 },
-    },
+  const body = createTube(RINGS, material);
+  scene.add(body.mesh);
+  // Two long tentacles with eyes, and two short ones below them.
+  const tentacles = [-1, 1, -1, 1].map((sideways, i) => {
+    const tube = createTube(TENTACLE_RINGS, material);
+    scene.add(tube.mesh);
+    return {
+      ...tube,
+      sideways,
+      long: i < 2,
+      centers: Array.from({ length: TENTACLE_RINGS }, () => new Vector3()),
+      radii: new Float32Array(TENTACLE_RINGS),
+    };
   });
-  const fleckPoints = new Points(fleckGeometry, fleckMaterial);
-  fleckPoints.frustumCulled = false;
-  fleckPoints.renderOrder = -1;
-  scene.add(fleckPoints);
 
   // The crowd: small flat swimmers, one per person.
   const crowdGeometry = new InstancedBufferGeometry();
@@ -307,7 +367,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
       side: DoubleSide,
       depthTest: false,
       depthWrite: false,
-      uniforms: { time: crowdTime, canvasBottom, orangeBand },
+      uniforms: { time: crowdTime, canvasBottom, whiteBands },
     }),
   );
   crowdMesh.frustumCulled = false;
@@ -322,7 +382,6 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
   const pathAhead = new Vector3();
   const tangent = new Vector3();
   const side = new Vector3();
-  const up = new Vector3();
   const towardViewer = new Vector3(0, 0, 1);
 
   let path: Vector3[] = [];
@@ -338,6 +397,7 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
   let poses: Pose[] = [];
   // Blocks of text between the shapes, and the clear channel beside or between columns.
   let texts: { top: number; bottom: number; margin: number; channel: number }[] = [];
+  let researchEnd = { arriving: 0, leaving: 0 };
   const swimmer = { headX: 0, y: 0, length: 1, headRadius: 1 };
 
   let moving = false;
@@ -346,10 +406,6 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
   // A fixed starting moment, so the still version is always the same good pose.
   let time = 5.2;
   let beatPhase = 0.6;
-  let drift = 0;
-  let beatRate = 1;
-  let waveSize = 1;
-  let shownWaveSize = 1;
   // Which pose the line is in. 1.5 is halfway between the second and the third.
   let journey = 0;
 
@@ -458,15 +514,15 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     introTop = area(elements.intro).top;
 
     const waterArea = area(water);
-    swimmer.length = waterArea.width * 0.88;
+    swimmer.length = waterArea.width * 0.9;
     swimmer.headX = waterArea.left + waterArea.width * 0.96;
     swimmer.y = waterArea.y;
-    swimmer.headRadius = Math.min(38, Math.max(13, swimmer.length * 0.032));
-    fleckMaterial.uniforms.area.value.set(0, -waterArea.top, width, waterArea.height);
-    fleckMaterial.uniforms.ratio.value = ratio;
+    swimmer.headRadius = Math.min(38, Math.max(12, swimmer.length * 0.036));
 
-    const eventsArea = area(elements.events);
-    orangeBand.value.set(eventsArea.top * ratio, (eventsArea.top + eventsArea.height) * ratio);
+    const [first, second] = elements.whiteSections.map(area);
+    whiteBands.value
+      .set(first.top, first.top + first.height, second.top, second.top + second.height)
+      .multiplyScalar(ratio);
     const crowd = area(elements.crowd);
     Object.assign(crowdArea, crowd);
 
@@ -483,19 +539,55 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
       };
     });
 
-    const rope = Math.min(15, Math.max(6, width * 0.0105));
+    const introBox = area(elements.intro);
+    const introEdge = introBox.left + introBox.width + fontSize * 0.2;
+    // The swimmer opens out below the research heading, so on the way in only the
+    // heading is in its way. On phones it then has to pass the text below it.
+    const belowHeading = waterArea.top + waterArea.height * 0.3;
+    const sideBySide = texts[0].channel < width * 0.9;
+    researchEnd = {
+      arriving: belowHeading,
+      leaving: sideBySide ? belowHeading : texts[0].bottom,
+    };
+    texts.unshift({
+      top: introBox.top - 70,
+      // Reaches into the next block, so there is no gap to swing out into.
+      bottom: texts[0].top + texts[0].margin + 70,
+      margin: 70,
+      channel: introEdge < width * 0.8 ? introEdge : width - 7,
+    });
+
+    // The crowd is the same black as its heading, so it goes around that too.
+    const heading = document.createRange();
+    heading.selectNodeContents(elements.crowdTitle);
+    const words = heading.getBoundingClientRect();
+    const wordsEnd = words.right - origin.left + 50;
+    texts.push({
+      top: words.top - origin.top - 60,
+      bottom: words.bottom - origin.top + 10,
+      margin: 50,
+      channel: wordsEnd < width * 0.8 ? wordsEnd : width - 7,
+    });
+
+    const rope = Math.min(24, Math.max(9, width * 0.017));
     poses = [
       {
         anchor: area(opening).middle,
         reach: fontSize * 0.7,
         place: placeStrand,
-        radius: strandRadius,
+        radius: slugRadius,
+        slug: 1,
+        length: strandLength(),
+        size: slugSize(),
       },
       {
-        anchor: area(stage).middle,
+        anchor: waterArea.middle,
         reach: swimmer.length * 0.14,
         place: placeSwimmer,
         radius: swimmerRadius,
+        slug: 0,
+        length: swimmer.length,
+        size: swimmer.headRadius,
       },
       {
         // The line hands over to the crowd, so here it shrinks to nothing.
@@ -504,6 +596,9 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         place: (s, out) =>
           out.set(crowd.x + (0.5 - s) * crowd.width * 0.7, crowd.y + Math.sin(s * 9) * 30, 0),
         radius: () => 0,
+        slug: 0,
+        length: swimmer.length,
+        size: 0,
       },
       screenPose(area(elements.screen), rope),
       flightPose(elements.places.map(area), rope),
@@ -562,6 +657,9 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         out.y += wobble * 0.7;
       },
       radius: ropeRadius(rope, edge.length),
+      slug: 1,
+      length: edge.length,
+      size: rope,
     };
   }
 
@@ -586,7 +684,10 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         along(route, s, out);
         out.y += Math.sin(s * 34 - time * 3) * rope * 0.3;
       },
-      radius: ropeRadius(rope * 0.8, route.length),
+      radius: ropeRadius(rope * 0.85, route.length),
+      slug: 1,
+      length: route.length,
+      size: rope * 0.85,
     };
   }
 
@@ -599,7 +700,10 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         const height = box.height * 0.42 * Math.sin(Math.PI * s) * swell;
         out.set(box.left + box.width * (1 - s), box.y + Math.sin(s * 56 - time * 5) * height, 0);
       },
-      radius: ropeRadius(rope * 0.62, box.width),
+      radius: ropeRadius(rope * 0.65, box.width * 2),
+      slug: 1,
+      length: box.width * 2,
+      size: rope * 0.65,
     };
   }
 
@@ -630,32 +734,35 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         out.y += Math.sin(s * 26 - time * 2.5) * rope * 0.45;
       },
       radius: ropeRadius(rope, stroke.length),
+      slug: 1,
+      length: stroke.length,
+      size: rope,
     };
   }
 
-  const strandLength = () => pathLength * 0.62;
+  const strandLength = () => pathLength * 0.29;
+  const slugSize = () => fontSize * 0.115;
 
   function placeStrand(s: number, out: Vector3) {
-    const at = time * fontSize * 0.32 - s * strandLength();
+    const at = (time * 0.17 + 1.5) * fontSize - s * strandLength();
     samplePath(at, pathPoint);
     samplePath(at + 4, pathAhead);
     tangent.subVectors(pathAhead, pathPoint).normalize();
     side.crossVectors(tangent, towardViewer).normalize();
     // The beat travels from head to tail and grows on the way.
-    const sway = smooth(Math.min(1, s / 0.35)) * fontSize * 0.085;
-    const phase = ((s * strandLength()) / (fontSize * 0.85)) * Math.PI * 2 - time * 5;
+    const sway = smooth(Math.min(1, s / 0.35)) * fontSize * 0.04;
+    const phase = ((s * strandLength()) / (fontSize * 0.9)) * Math.PI * 2 - time * 2;
     out.copy(pathPoint).addScaledVector(side, Math.sin(phase) * sway);
     out.z += Math.cos(phase) * sway * 0.4;
 
     // Ease off before touching the intro below the name.
-    const room = out.y + introTop - fontSize * 0.09 - 8;
+    const room = out.y + introTop - fontSize * 0.15 - 8;
     const softness = fontSize * 0.06;
     if (room < softness) out.y += softness * Math.exp(room / softness - 1) - room;
   }
 
   function placeSwimmer(s: number, out: Vector3) {
-    const height =
-      (shownWaveSize * BASE_STEEPNESS * swimmer.length) / WAVES_ON_TAIL / (Math.PI * 2);
+    const height = (0.62 * swimmer.length) / WAVES_ON_TAIL / (Math.PI * 2);
     const phase = s * WAVES_ON_TAIL * Math.PI * 2 - beatPhase;
     const sway = height * mix(0.12, 1, smooth(Math.min(1, s / 0.45)));
     out.set(
@@ -665,13 +772,13 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     );
   }
 
-  /** Radius of the plain strand around the name. */
-  function strandRadius(s: number) {
-    const d = s * strandLength();
-    const body = fontSize * 0.05;
-    const h = Math.min(1, d / (body * 5));
-    const tip = Math.sqrt(1 - Math.pow(1 - Math.min(1, h * 2.2), 2));
-    return body * tip * (1 + 0.55 * (1 - smooth(h))) * (0.12 + 0.88 * Math.pow(1 - s, 0.8));
+  /** A slug: blunt head, narrower neck, a hump over the shoulders, a pointed tail. */
+  function slugRadius(s: number) {
+    const size = slugSize();
+    const tip = Math.min(1, (s * strandLength()) / (size * 1.1));
+    const hump = Math.exp(-Math.pow((s - 0.32) / 0.14, 2));
+    const tail = Math.sqrt(1 - Math.pow(clamp01((s - 0.35) / 0.65), 1.7));
+    return size * Math.sqrt(1 - (1 - tip) * (1 - tip)) * (0.76 + 0.3 * hump) * tail;
   }
 
   /** Radius of the swimmer: an oval head, then a thin tail. */
@@ -684,12 +791,13 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     return Math.max(oval, tail);
   }
 
+  /** How firmly a block of text pushes things at this height aside, from 0 to 1. */
+  const pushAside = (text: (typeof texts)[number], y: number) =>
+    smooth(clamp01(Math.min(-y - text.top, text.bottom + y) / text.margin));
+
   /** Keeps anything passing a block of text in the clear channel next to it. */
   function besideText(x: number, y: number, looseness = 0) {
-    for (const text of texts) {
-      const inside = Math.min(-y - text.top, text.bottom + y);
-      if (inside > 0) return mix(x, text.channel + looseness, smooth(Math.min(1, inside / text.margin)));
-    }
+    for (const text of texts) x = mix(x, text.channel + looseness, pushAside(text, y));
     return x;
   }
 
@@ -745,9 +853,37 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
       x += (dx / distance) * push;
       y += (dy / distance) * push;
       x = besideText(x, y, ((i % 9) - 4) * Math.min(3, crowdArea.width / 400));
-      crowdSwimmers.setXYZW(i, x, y, facing, length * size);
+      // Only a few squeeze past the text. The rest wait, so the channel never clogs.
+      const squeeze = i % 8 ? 1 - Math.max(...texts.map((text) => pushAside(text, y))) : 1;
+      crowdSwimmers.setXYZW(i, x, y, facing, length * size * squeeze);
     }
     crowdSwimmers.needsUpdate = true;
+  }
+
+  function drawTentacles(size: number, slug: number) {
+    tangent.subVectors(centers[0], centers[14]).normalize();
+    side.crossVectors(tangent, towardViewer).normalize();
+    for (const [n, tentacle] of tentacles.entries()) {
+      tentacle.mesh.visible = slug > 0.05;
+      if (!tentacle.mesh.visible) continue;
+      const { long, sideways } = tentacle;
+      const length = size * (long ? 2 : 0.95) * slug;
+      const spread = (long ? 0.5 : 0.95) + Math.sin(time * 1.7 + n * 2.1) * 0.1;
+      for (let i = 0; i < TENTACLE_RINGS; i++) {
+        const t = 1 - i / (TENTACLE_RINGS - 1);
+        const bend = spread * (0.55 + 0.45 * t);
+        tentacle.centers[i]
+          .copy(centers[0])
+          .addScaledVector(tangent, -size * 0.55 + Math.cos(bend) * length * t)
+          .addScaledVector(side, sideways * (size * (long ? 0.28 : 0.42) + Math.sin(bend) * length * t));
+        // A small bulb at the tip, then an even stalk.
+        const bulb = long ? 0.26 : 0.15;
+        const stalk = 0.13;
+        tentacle.radii[i] =
+          size * slug * (i === 0 ? 0.02 : i === 1 ? bulb : i === 2 ? bulb * 0.95 : stalk + 0.05 * (1 - t));
+      }
+      tentacle.shape(tentacle.centers, tentacle.radii, (i) => [0.02, 1, long && i < 3 ? 1 : 0]);
+    }
   }
 
   function draw() {
@@ -760,10 +896,10 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     camera.bottom = -(top + canvasHeight);
     camera.updateProjectionMatrix();
     canvasBottom.value = Math.round((top + canvasHeight) * ratio);
-    fleckMaterial.uniforms.drift.value = drift;
 
     const from = Math.min(poses.length - 2, Math.floor(journey));
     const progress = journey - from;
+    texts[1].bottom = from === 0 ? researchEnd.arriving : researchEnd.leaving;
     const a = poses[from];
     const b = poses[from + 1];
 
@@ -785,43 +921,23 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     }
     if (progress > 0.001 && progress < 0.999) {
       untangle(progress, 26);
-      for (const c of centers) c.x = besideText(c.x, c.y);
+      // Fades in and out, because the swimmer itself lives beside the text.
+      const detour = smooth(clamp01(Math.min(progress, 1 - progress) * 5));
+      for (const c of centers) c.x = mix(c.x, besideText(c.x, c.y), detour);
       untangle(progress, 7);
     }
     drawCrowd();
 
-    for (let i = 0; i < RINGS; i++) {
-      const before = Math.max(0, i - 1);
-      const after = Math.min(RINGS - 1, i + 1);
-      tangent.subVectors(centers[before], centers[after]);
-      const step = tangent.length() || 1;
-      tangent.divideScalar(step);
-      side.crossVectors(tangent, towardViewer).normalize();
-      up.crossVectors(side, tangent);
-      // Tilt the normals where the shape swells, so the head looks round.
-      const slope = Math.max(-3, Math.min(3, (radii[after] - radii[before]) / step));
-      const scale = 1 / Math.hypot(1, slope);
-
-      const c = centers[i];
-      const radius = radii[i];
-      for (let j = 0; j < SIDES; j++) {
-        const angle = (j / SIDES) * Math.PI * 2;
-        const cos = Math.cos(angle);
-        const sin = Math.sin(angle);
-        const k = (i * SIDES + j) * 3;
-        const nx = side.x * cos + up.x * sin;
-        const ny = side.y * cos + up.y * sin;
-        const nz = side.z * cos + up.z * sin;
-        normals[k] = (nx + tangent.x * slope) * scale;
-        normals[k + 1] = (ny + tangent.y * slope) * scale;
-        normals[k + 2] = (nz + tangent.z * slope) * scale;
-        positions[k] = c.x + nx * radius;
-        positions[k + 1] = c.y + ny * radius;
-        positions[k + 2] = c.z + nz * radius;
-      }
-    }
-    positionAttribute.needsUpdate = true;
-    normalAttribute.needsUpdate = true;
+    // Out of the crowd it comes back as a slug right away.
+    const slugBefore = from === 2 ? 1 : a.slug;
+    const change = smooth(clamp01(progress * 1.6));
+    const size = mix(a.size, b.size, change) || 1;
+    body.shape(centers, radii, (i) => {
+      const s = Math.pow(i / (RINGS - 1), 1.35);
+      const t = smooth(clamp01(progress * 1.6 - s * 0.6));
+      return [(s * mix(a.length, b.length, t)) / (size * 1.5), mix(slugBefore, b.slug, t), 0];
+    });
+    drawTentacles(size, mix(slugBefore, b.slug, change));
     renderer.render(scene, camera);
   }
 
@@ -831,14 +947,10 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
     time += dt;
     const ease = 1 - Math.exp(-dt * 6);
     journey += (journeyTarget() - journey) * ease;
-    shownWaveSize += (waveSize - shownWaveSize) * ease;
     pull.lerp(pointer, ease);
     pullStrength += ((pointerInside ? 1 : 0) - pullStrength) * ease;
 
-    const beats = beatRate * BASE_BEAT;
-    beatPhase += beats * Math.PI * 2 * dt;
-    const waveSpeed = beats * (swimmer.length / WAVES_ON_TAIL);
-    drift += waveSpeed * speedFraction(shownWaveSize * BASE_STEEPNESS) * dt;
+    beatPhase += BEATS * Math.PI * 2 * dt;
 
     draw();
     frame = requestAnimationFrame(tick);
@@ -881,13 +993,6 @@ export function createLivingLine(elements: LivingLineElements): LivingLine {
         previous = performance.now();
         frame = requestAnimationFrame(tick);
       }
-    },
-    setSwimmer(nextBeatRate, nextWaveSize) {
-      beatRate = nextBeatRate;
-      waveSize = nextWaveSize;
-      if (moving) return;
-      shownWaveSize = waveSize;
-      draw();
     },
   };
 }

@@ -1,9 +1,8 @@
 :root {
-  --fog: #f3efe6;
-  --ink: #14181a;
-  --pacific: #123c69;
-  --orange: #f26b2a;
-  --kelp: #1f4d3a;
+  --black: #0a0a0a;
+  --white: #ffffff;
+  /* The slug's yellow is the only color. */
+  --slug: #f9cc2e;
   /* Only for the name. Everything else is set in Archivo. */
   --name: 'Gloock', serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);
@@ -17,8 +16,8 @@
 
 body {
   margin: 0;
-  background: var(--pacific);
-  color: var(--fog);
+  background: var(--black);
+  color: var(--white);
   font: 450 1.125rem/1.5 'Archivo Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
