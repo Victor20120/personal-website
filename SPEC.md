@@ -95,6 +95,12 @@ Only a **general description** of the research is approved.
 - Victor has measured speedup numbers, but they stay off the site until the advisor approves them.
 - Mentioning that a paper is being written also needs the advisor's OK.
 
+## Before going online
+
+- Security rules are in `vercel.json`. Anything new loaded from another site must be added there or browsers will block it.
+- The resume PDF shows Victor's phone number, an old email, and the 2x lab speedup that still needs the advisor's OK. Swap in a public version first.
+- Keep any GitHub repository private: this file and the Git history hold those same details.
+
 ## 9. Needed from Victor
 
 None of these block the first build. Each gets a clearly marked placeholder, never invented content.

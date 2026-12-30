@@ -26,6 +26,7 @@ import { site } from '../content-data/site';
           src={site.spotifyEmbedUrl}
           loading="lazy"
           allowfullscreen
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         />
       ) : (
