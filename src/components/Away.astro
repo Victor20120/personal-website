@@ -1,0 +1,87 @@
+---
+import { site } from '../content-data/site';
+---
+
+<section class="away" id="away" aria-labelledby="away-title">
+  <h2 class="title over-line" id="away-title">I like to be somewhere new.</h2>
+  <ol class="places">
+    {
+      site.places.map((place, i) => (
+        <li class="over-line">
+          <span class="dot" />
+          {place ?? <span class="placeholder">Place {i + 1}</span>}
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="lead music over-line">The rest of the time, I'm listening to music.</p>
+  <div class="sound" id="sound"></div>
+  <p class="playlist over-line">
+    {
+      site.playlistUrl ? (
+        <a href={site.playlistUrl}>Hear my playlist</a>
+      ) : (
+        <span class="placeholder">Playlist link needed</span>
+      )
+    }
+  </p>
+</section>
+
+<style>
+  .away {
+    background: var(--pacific);
+    color: var(--fog);
+    padding: 6rem var(--gutter) 5rem;
+  }
+
+  .places {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: clamp(17rem, 40vw, 34rem);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .places li {
+    align-self: end;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    font-weight: 600;
+  }
+
+  .places li:nth-child(even) {
+    margin-bottom: 22%;
+  }
+
+  .dot {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--fog);
+  }
+
+  .places .placeholder {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .music {
+    margin-top: clamp(6rem, 14vw, 12rem);
+    max-width: 16em;
+  }
+
+  .sound {
+    height: clamp(12rem, 26vw, 22rem);
+  }
+
+  .playlist {
+    margin: 0;
+  }
+
+  .playlist a {
+    text-underline-offset: 0.2em;
+  }
+</style>

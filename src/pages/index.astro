@@ -3,6 +3,10 @@ import '@fontsource/gloock';
 import '@fontsource-variable/archivo';
 import '../styles/global.css';
 import Research from '../components/Research.astro';
+import Events from '../components/Events.astro';
+import Project from '../components/Project.astro';
+import Away from '../components/Away.astro';
+import Contact from '../components/Contact.astro';
 import { site } from '../content-data/site';
 ---
 
@@ -17,7 +21,7 @@ import { site } from '../content-data/site';
     <title>Victor Cruz</title>
   </head>
   <body>
-    <div class="resume">
+    <div class="resume" id="resume">
       {
         site.resumeUrl ? (
           <a href={site.resumeUrl}>Resume</a>
@@ -33,10 +37,14 @@ import { site } from '../content-data/site';
           <span>{site.name[0]}</span>{' '}
           <span>{site.name[1]}</span>
         </h1>
-        <p class="intro">{site.intro}</p>
+        <p class="intro over-line">{site.intro}</p>
         <button class="motion" type="button" hidden>Pause motion</button>
       </section>
       <Research />
+      <Events />
+      <Project />
+      <Away />
+      <Contact />
       <canvas id="line" aria-hidden="true"></canvas>
     </main>
 
@@ -59,6 +67,10 @@ import { site } from '../content-data/site';
     padding: 0.6rem 0;
     text-underline-offset: 0.25em;
     text-decoration-thickness: 2px;
+  }
+
+  .resume.on-orange {
+    color: var(--ink);
   }
 
   main {
@@ -103,6 +115,7 @@ import { site } from '../content-data/site';
 
   /* Slides along with the visitor; taller than the screen so its edges stay hidden. */
   canvas {
+    z-index: 1;
     position: absolute;
     top: 0;
     left: 0;

@@ -1,6 +1,6 @@
 # Victor Cruz: portfolio website spec
 
-Status: **approved by Victor on 2026-12-30**. Step 1 (opening screen) is approved. Step 2 (research section) is built and ready for his review.
+Status: **approved by Victor on 2026-12-30**. All sections are built. Left: real content for the placeholders, lab approval, a check on a real phone, and deployment.
 Items marked **[Proposed]** are Claude's suggestions. Everything else came from the interview on 2026-12-30.
 
 ## 1. Purpose
@@ -19,10 +19,10 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 |---|---|---|---|
 | 1 | Opening | Pacific blue (Victor's change) | Swims around the name and bends toward the cursor |
 | 2 | Research | Pacific blue | Revealed as a swimming sperm cell; playable |
-| 3 | Events | Sunset orange | Splits into many strands that gather like a crowd |
-| 4 | Project | Kelp green | Draws a simple outline of the project |
-| 5 | Travel and music | Fog white | Becomes a flight path, then a sound wave |
-| 6 | Contact | Sunset orange | Settles into a signature-like flourish |
+| 3 | Events | Sunset orange | Turns blue and splits into 500 small swimmers, one per person |
+| 4 | Project | Kelp green | Swims around the product screenshot like a picture frame |
+| 5 | Travel and music | Pacific blue | Becomes a flight path, then a sound wave |
+| 6 | Contact | Pacific blue | Settles into a signature-like flourish |
 
 ## 3. Content
 
@@ -30,7 +30,7 @@ A single 3D strand runs through the whole page and changes role in each chapter.
 
 **Research (Vortex Lab).** Simulations of how frog, bird and toad sperm swim. Victor's part:
 - Writes and optimizes simulation code, including parallelization
-- Uses CUDA Fortran to cut the time spent on Stokes flow calculations
+- Works on cutting the time spent on Stokes flow calculations. CUDA Fortran is off the page until Victor confirms it: the interview said yes, but the resume lists single-threaded lab tests
 - Runs simulations, analyzes and visualizes results
 - Helps shape the research questions and write the paper
 - Creates onboarding material for future students

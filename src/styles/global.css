@@ -3,6 +3,7 @@
   --ink: #14181a;
   --pacific: #123c69;
   --orange: #f26b2a;
+  --kelp: #1f4d3a;
   /* Only for the name. Everything else is set in Archivo. */
   --name: 'Gloock', serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);
@@ -48,4 +49,66 @@ button {
   text-decoration: underline;
   text-underline-offset: 0.25em;
   cursor: pointer;
+}
+
+/* The line passes behind this text on its way to the next section. */
+.over-line {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  margin: 0;
+  max-width: 9em;
+  font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+  font-weight: 750;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 3.1rem);
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.story {
+  padding: clamp(4rem, 10vw, 9rem) var(--gutter);
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem clamp(2rem, 7vw, 7rem);
+}
+
+.body {
+  max-width: 34rem;
+}
+
+.body p {
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+.body a {
+  text-underline-offset: 0.2em;
+}
+
+summary {
+  padding: 0.6rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+details[open] summary {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 760px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
 }

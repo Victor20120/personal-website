@@ -1,0 +1,109 @@
+---
+import { site } from '../content-data/site';
+---
+
+<section class="project" id="project" aria-labelledby="project-title">
+  <div class="top">
+    <h2 class="title over-line" id="project-title">My lab kept losing what it knew.</h2>
+    <div class="screen" id="screen">
+      <span class="placeholder">ExpandRG screenshot needed</span>
+    </div>
+  </div>
+
+  <div class="story over-line">
+    <p class="lead">
+      When students graduate, their knowledge leaves with them. I built ExpandRG to keep it.
+    </p>
+    <div class="body">
+      <p>
+        Each researcher gets a private AI agent. The group gets a shared knowledge base that
+        checks who is allowed to see what. You can also watch runs live.
+      </p>
+      <p>I designed and built it on my own at Cal Hacks.</p>
+      <p>
+        {
+          site.expandRgUrl ? (
+            <a href={site.expandRgUrl}>See ExpandRG</a>
+          ) : (
+            <span class="placeholder">ExpandRG link needed</span>
+          )
+        }
+      </p>
+      <details>
+        <summary>Technical details</summary>
+        <p>
+          A React dashboard, a FastAPI and SQLite backend, and a VS Code extension, covered
+          by more than 600 automated tests.
+        </p>
+      </details>
+    </div>
+
+    <div class="also">
+      <h3>I've also worked on</h3>
+      <p>
+        <strong>PillPal.</strong> A medication app my team built at HackDavis. I made the
+        scanner that reads pill bottles, plus the voice chat.
+      </p>
+      <p>
+        <strong>Mars terraforming research.</strong> I redesigned a PyTorch simulation engine
+        so it runs 11 to 19 times faster on a GPU than on a CPU, without changing how people
+        use it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .project {
+    background: var(--kelp);
+    color: var(--fog);
+  }
+
+  .top {
+    padding: 6rem var(--gutter) 0;
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .top .title {
+    max-width: 10em;
+  }
+
+  .screen {
+    justify-self: center;
+    width: min(100% - 1.5rem, 62rem, 110svh);
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+  }
+
+  .also {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 1rem clamp(2rem, 7vw, 7rem);
+    padding-top: 3rem;
+  }
+
+  .also h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .also p {
+    margin: 0;
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 760px) {
+    .also {
+      grid-template-columns: 1fr;
+      padding-top: 1rem;
+    }
+  }
+</style>

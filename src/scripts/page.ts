@@ -37,6 +37,12 @@ async function start() {
     name: find('#name'),
     stage: find('#stage'),
     water: find('#water'),
+    events: find('#events'),
+    crowd: find('#crowd'),
+    screen: find('#screen'),
+    places: [...document.querySelectorAll<HTMLElement>('.places .dot')],
+    sound: find('#sound'),
+    flourish: find('#flourish'),
   });
   for (const button of motionButtons) button.hidden = false;
   find('#controls').hidden = false;
@@ -48,6 +54,12 @@ for (const button of motionButtons) button.addEventListener('click', () => setMo
 stillPreferred.addEventListener('change', () => setMoving(!stillPreferred.matches));
 beat.addEventListener('input', updateSwimmer);
 wave.addEventListener('input', updateSwimmer);
+
+// The resume link stays readable while the orange section is behind it.
+new IntersectionObserver(
+  ([entry]) => find('#resume').classList.toggle('on-orange', entry.isIntersecting),
+  { rootMargin: '-5% 0px -94% 0px' },
+).observe(find('#events'));
 
 // All text is ordinary page text, so without WebGL the page still works.
 start().catch((error) => console.warn('The living line could not start.', error));

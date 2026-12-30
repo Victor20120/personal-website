@@ -5,7 +5,7 @@
 
 <section class="research" id="research" aria-labelledby="research-title">
   <div class="stage" id="stage">
-    <h2 id="research-title">That line is a sperm cell.</h2>
+    <h2 class="title over-line" id="research-title">That line is a sperm cell.</h2>
 
     <div class="water" id="water"></div>
 
@@ -29,7 +29,7 @@
     </div>
   </div>
 
-  <div class="story">
+  <div class="story over-line">
     <p class="lead">
       At Vortex Lab, I build simulations of how frog, toad and bird sperm swim.
     </p>
@@ -52,8 +52,8 @@
           drag matters and momentum doesn't.
         </p>
         <p>
-          Solving for that flow is the slow part. I parallelize it and run it on the GPU
-          with CUDA Fortran.
+          Solving for that flow is the slow part, so a lot of my work is finding what holds
+          the code up and making it faster without changing the answer.
         </p>
         <p><span class="placeholder">Speedup numbers: need lab approval</span></p>
         <p>
@@ -78,16 +78,6 @@
     padding: 6rem var(--gutter) 2.5rem;
     display: grid;
     grid-template-rows: auto minmax(15rem, 1fr) auto;
-  }
-
-  h2 {
-    margin: 0;
-    max-width: 9em;
-    font-size: clamp(2.75rem, 7.4vw, 7.5rem);
-    font-weight: 750;
-    line-height: 0.96;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
   }
 
   .controls {
@@ -142,42 +132,6 @@
     font-size: 1rem;
   }
 
-  .story {
-    padding: clamp(4rem, 10vw, 9rem) var(--gutter);
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: 2rem clamp(2rem, 7vw, 7rem);
-  }
-
-  .lead {
-    margin: 0;
-    font-size: clamp(1.75rem, 3.2vw, 3.1rem);
-    font-weight: 650;
-    line-height: 1.14;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
-  .body {
-    max-width: 34rem;
-  }
-
-  .body p {
-    margin: 0 0 1.1em;
-    text-wrap: pretty;
-  }
-
-  summary {
-    padding: 0.6rem 0;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  details[open] summary {
-    margin-bottom: 0.6rem;
-  }
-
   @media (max-width: 760px) {
     .stage {
       padding-top: 5rem;
@@ -198,10 +152,6 @@
 
     .speed output {
       font-size: 2.75rem;
-    }
-
-    .story {
-      grid-template-columns: 1fr;
     }
   }
 </style>
